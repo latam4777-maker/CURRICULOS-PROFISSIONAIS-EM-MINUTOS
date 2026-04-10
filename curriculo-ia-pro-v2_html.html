@@ -1,0 +1,2589 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currículo IA Pro — Crie seu currículo com Inteligência Artificial</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --card: #16161f;
+    --border: #2a2a3a;
+    --blue: #3b82f6;
+    --blue2: #2563eb;
+    --blue-glow: rgba(59,130,246,0.15);
+    --white: #f8fafc;
+    --muted: #94a3b8;
+    --success: #22c55e;
+    --error: #ef4444;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--white);min-height:100vh;overflow-x:hidden;}
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-track{background:var(--bg2);}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+  /* UTILS */
+  .hidden{display:none!important;}
+  .flex{display:flex;}
+  .flex-col{flex-direction:column;}
+  .items-center{align-items:center;}
+  .justify-center{justify-content:center;}
+  .justify-between{justify-content:space-between;}
+  .gap-1{gap:8px;}
+  .gap-2{gap:16px;}
+  .gap-3{gap:24px;}
+  .w-full{width:100%;}
+  .text-center{text-align:center;}
+  .text-muted{color:var(--muted);}
+  .font-bold{font-weight:700;}
+  .font-semibold{font-weight:600;}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--radius);font-size:15px;font-weight:600;border:none;cursor:pointer;transition:all .2s ease;text-decoration:none;}
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{background:var(--blue2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(59,130,246,0.4);}
+  .btn-outline{background:transparent;color:var(--white);border:1.5px solid var(--border);}
+  .btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+  .btn-ghost{background:transparent;color:var(--muted);}
+  .btn-ghost:hover{color:var(--white);background:var(--bg3);}
+  .btn-success{background:var(--success);color:#fff;}
+  .btn-success:hover{background:#16a34a;transform:translateY(-1px);}
+  .btn-lg{padding:16px 32px;font-size:17px;border-radius:14px;}
+  .btn-sm{padding:8px 16px;font-size:13px;border-radius:8px;}
+
+  /* INPUT */
+  .input-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+  .input-group label{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+  .input-group input,
+  .input-group textarea,
+  .input-group select{background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 16px;font-size:15px;color:var(--white);width:100%;transition:border-color .2s,box-shadow .2s;resize:vertical;font-family:inherit;}
+  .input-group input:focus,
+  .input-group textarea:focus,
+  .input-group select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-glow);}
+  .input-group input::placeholder,
+  .input-group textarea::placeholder{color:#3a3a50;}
+
+  /* CARD */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;}
+  .card-glow{box-shadow:0 0 40px var(--blue-glow);}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-logo{font-size:20px;font-weight:800;color:var(--white);display:flex;align-items:center;gap:8px;}
+  .nav-logo span{background:var(--blue);color:#fff;border-radius:8px;padding:2px 10px;font-size:14px;}
+  .nav-actions{display:flex;gap:8px;align-items:center;}
+
+  /* ===================== LANDING ===================== */
+  #page-landing{padding-top:64px;}
+  .hero{min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(59,130,246,.12),transparent);}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:100px;padding:6px 16px;font-size:13px;color:var(--muted);margin-bottom:24px;animation:fadeUp .6s ease;}
+  .hero-badge .dot{width:6px;height:6px;background:var(--success);border-radius:50%;animation:pulse 2s infinite;}
+  .hero h1{font-size:clamp(36px,6vw,72px);font-weight:900;line-height:1.1;margin-bottom:20px;animation:fadeUp .6s .1s ease both;}
+  .hero h1 span{background:linear-gradient(135deg,var(--blue),#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero p{font-size:clamp(16px,2.5vw,20px);color:var(--muted);max-width:600px;line-height:1.7;margin-bottom:36px;animation:fadeUp .6s .2s ease both;}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeUp .6s .3s ease both;}
+  .hero-features{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin-top:48px;animation:fadeUp .6s .4s ease both;}
+  .hero-feature{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);}
+  .hero-feature svg{color:var(--blue);}
+
+  .features-section{padding:80px 24px;max-width:1200px;margin:0 auto;}
+  .section-tag{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;}
+  .section-title{font-size:clamp(28px,4vw,48px);font-weight:800;margin-bottom:16px;}
+  .section-sub{color:var(--muted);font-size:17px;max-width:560px;}
+  .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px;}
+  .feature-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s ease;position:relative;overflow:hidden;}
+  .feature-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--blue-glow),transparent);opacity:0;transition:.3s;}
+  .feature-card:hover{border-color:var(--blue);transform:translateY(-4px);}
+  .feature-card:hover::before{opacity:1;}
+  .feature-icon{width:48px;height:48px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;}
+  .feature-card h3{font-size:18px;font-weight:700;margin-bottom:8px;}
+  .feature-card p{color:var(--muted);font-size:14px;line-height:1.6;}
+
+  .pricing-section{padding:80px 24px;text-align:center;}
+  .pricing-card{max-width:420px;margin:40px auto;background:var(--card);border:1px solid var(--blue);border-radius:20px;padding:40px;position:relative;overflow:hidden;}
+  .pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),#818cf8);}
+  .pricing-price{font-size:56px;font-weight:900;margin:16px 0 4px;}
+  .pricing-price span{font-size:22px;font-weight:600;color:var(--muted);}
+  .pricing-features{list-style:none;margin:24px 0;text-align:left;}
+  .pricing-features li{padding:10px 0;border-bottom:1px solid var(--border);font-size:15px;display:flex;align-items:center;gap:10px;}
+  .pricing-features li:last-child{border-bottom:none;}
+  .check{color:var(--success);}
+
+  /* ===================== AUTH ===================== */
+  #page-auth{padding-top:64px;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px;}
+  .auth-container{width:100%;max-width:440px;}
+  .auth-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;}
+  .auth-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:28px;}
+  .auth-tab{flex:1;padding:12px;text-align:center;font-weight:600;cursor:pointer;color:var(--muted);transition:.2s;border-bottom:2px solid transparent;margin-bottom:-1px;}
+  .auth-tab.active{color:var(--white);border-bottom-color:var(--blue);}
+
+  /* ===================== DASHBOARD ===================== */
+  #page-dashboard{padding-top:64px;padding-bottom:64px;}
+  .dashboard-layout{display:grid;grid-template-columns:240px 1fr;gap:24px;max-width:1200px;margin:0 auto;padding:32px 24px;}
+  .sidebar{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;height:fit-content;position:sticky;top:80px;}
+  .sidebar-user{padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+  .sidebar-avatar{width:48px;height:48px;background:linear-gradient(135deg,var(--blue),#818cf8);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin-bottom:12px;}
+  .sidebar-name{font-weight:700;font-size:15px;}
+  .sidebar-email{font-size:12px;color:var(--muted);}
+  .sidebar-nav{display:flex;flex-direction:column;gap:4px;}
+  .sidebar-link{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);transition:.2s;}
+  .sidebar-link:hover,.sidebar-link.active{background:var(--bg3);color:var(--white);}
+  .sidebar-link .icon{font-size:16px;}
+  .dashboard-content{min-width:0;}
+  .dashboard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+  .dashboard-title{font-size:24px;font-weight:800;}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .stat-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+  .stat-value{font-size:28px;font-weight:800;}
+  .resume-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+  .resume-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.3s;cursor:pointer;}
+  .resume-card:hover{border-color:var(--blue);transform:translateY(-2px);}
+  .resume-card-preview{height:160px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;overflow:hidden;}
+  .resume-card-body{padding:16px;}
+  .resume-card-title{font-weight:700;margin-bottom:4px;}
+  .resume-card-date{font-size:12px;color:var(--muted);}
+  .resume-card-actions{display:flex;gap:8px;margin-top:12px;}
+
+  /* ===================== BUILDER ===================== */
+  #page-builder{padding-top:64px;padding-bottom:64px;}
+  .builder-layout{display:grid;grid-template-columns:1fr 420px;gap:24px;max-width:1400px;margin:0 auto;padding:32px 24px;}
+  .builder-form-area{min-width:0;}
+  .progress-bar-container{margin-bottom:28px;}
+  .progress-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;}
+  .progress-track{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),#818cf8);border-radius:2px;transition:width .4s ease;}
+  .step-indicator{display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap;}
+  .step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:.3s;}
+  .step-dot.active{background:var(--blue);}
+  .step-dot.done{background:var(--success);}
+  .form-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;animation:fadeUp .3s ease;}
+  .form-card h2{font-size:22px;font-weight:800;margin-bottom:6px;}
+  .form-card .step-desc{color:var(--muted);font-size:14px;margin-bottom:24px;}
+  .form-nav{display:flex;justify-content:space-between;margin-top:24px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .entry-block{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;position:relative;}
+  .entry-block .remove-btn{position:absolute;top:12px;right:12px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px;}
+  .entry-block .remove-btn:hover{color:var(--error);}
+  .add-entry-btn{display:flex;align-items:center;gap:8px;color:var(--blue);background:none;border:1.5px dashed var(--blue);border-radius:10px;padding:10px 16px;cursor:pointer;font-size:14px;font-weight:600;width:100%;justify-content:center;margin-top:8px;transition:.2s;}
+  .add-entry-btn:hover{background:var(--blue-glow);}
+  .tag-input-container{display:flex;flex-wrap:wrap;gap:8px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius);padding:10px;min-height:48px;cursor:text;}
+  .tag-input-container:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-glow);}
+  .tag{background:var(--blue);color:#fff;border-radius:6px;padding:3px 10px;font-size:13px;display:flex;align-items:center;gap:6px;}
+  .tag .tag-remove{cursor:pointer;opacity:.7;}
+  .tag .tag-remove:hover{opacity:1;}
+  .tag-input{background:none;border:none;outline:none;color:var(--white);font-size:14px;min-width:100px;flex:1;}
+
+  /* PREVIEW */
+  .preview-area{position:sticky;top:80px;height:calc(100vh - 96px);overflow-y:auto;}
+  .preview-panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;height:100%;}
+  .preview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  .preview-header h3{font-size:15px;font-weight:700;}
+  .template-selector{display:flex;gap:8px;margin-bottom:16px;}
+  .tpl-btn{width:32px;height:32px;border-radius:8px;border:2px solid var(--border);cursor:pointer;transition:.2s;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  .tpl-btn.active{border-color:var(--blue);}
+  .tpl-1{background:linear-gradient(135deg,#1e293b,#0f172a);}
+  .tpl-2{background:linear-gradient(135deg,#fff,#f8fafc);}
+  .tpl-3{background:linear-gradient(135deg,#0f4c81,#1e3a5f);}
+  .preview-doc{background:#fff;color:#1a1a2e;border-radius:10px;min-height:600px;overflow:hidden;font-family:'Segoe UI',sans-serif;box-shadow:var(--shadow);transition:.3s;}
+
+  /* ===== TEMPLATE 1: Dark Pro ===== */
+  .tpl-dark .resume-header{background:#0f172a;color:#f8fafc;padding:28px 32px;}
+  .tpl-dark .resume-name{font-size:26px;font-weight:900;margin-bottom:4px;}
+  .tpl-dark .resume-title{font-size:14px;color:#93c5fd;font-weight:500;margin-bottom:12px;}
+  .tpl-dark .resume-contact{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#94a3b8;}
+  .tpl-dark .resume-body{padding:24px 32px;background:#fff;color:#1e293b;}
+  .tpl-dark .section-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#3b82f6;border-bottom:2px solid #3b82f6;padding-bottom:4px;margin:20px 0 12px;}
+  .tpl-dark .resume-summary{font-size:13px;line-height:1.7;color:#475569;}
+  .tpl-dark .exp-item{margin-bottom:14px;}
+  .tpl-dark .exp-head{display:flex;justify-content:space-between;align-items:baseline;}
+  .tpl-dark .exp-company{font-size:14px;font-weight:700;color:#0f172a;}
+  .tpl-dark .exp-role{font-size:13px;color:#3b82f6;font-weight:600;}
+  .tpl-dark .exp-period{font-size:11px;color:#94a3b8;}
+  .tpl-dark .exp-desc{font-size:12px;color:#475569;line-height:1.6;margin-top:4px;}
+  .tpl-dark .skills-list{display:flex;flex-wrap:wrap;gap:6px;}
+  .tpl-dark .skill-tag{background:#eff6ff;color:#1d4ed8;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:600;}
+  .tpl-dark .edu-item{margin-bottom:12px;}
+  .tpl-dark .edu-course{font-size:14px;font-weight:700;}
+  .tpl-dark .edu-inst{font-size:12px;color:#3b82f6;}
+  .tpl-dark .edu-period{font-size:11px;color:#94a3b8;}
+
+  /* ===== TEMPLATE 2: Clean White ===== */
+  .tpl-white .resume-header{background:#f8fafc;padding:28px 32px;border-bottom:3px solid #3b82f6;}
+  .tpl-white .resume-name{font-size:28px;font-weight:900;color:#0f172a;margin-bottom:4px;}
+  .tpl-white .resume-title{font-size:14px;color:#3b82f6;font-weight:600;margin-bottom:12px;}
+  .tpl-white .resume-contact{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#64748b;}
+  .tpl-white .resume-body{display:grid;grid-template-columns:1fr 2fr;background:#fff;}
+  .tpl-white .sidebar-col{background:#f1f5f9;padding:20px 20px;color:#334155;}
+  .tpl-white .main-col{padding:20px 24px;color:#1e293b;}
+  .tpl-white .section-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#3b82f6;margin:16px 0 8px;}
+  .tpl-white .resume-summary{font-size:13px;line-height:1.7;color:#475569;}
+  .tpl-white .exp-item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #e2e8f0;}
+  .tpl-white .exp-item:last-child{border-bottom:none;}
+  .tpl-white .exp-company{font-size:14px;font-weight:700;}
+  .tpl-white .exp-role{font-size:13px;color:#3b82f6;font-weight:600;}
+  .tpl-white .exp-period{font-size:11px;color:#94a3b8;}
+  .tpl-white .exp-desc{font-size:12px;color:#475569;line-height:1.6;margin-top:4px;}
+  .tpl-white .skill-tag{display:block;background:#dbeafe;color:#1d4ed8;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:6px;}
+  .tpl-white .edu-item{margin-bottom:12px;}
+  .tpl-white .edu-course{font-size:13px;font-weight:700;}
+  .tpl-white .edu-inst{font-size:12px;color:#3b82f6;}
+  .tpl-white .edu-period{font-size:11px;color:#94a3b8;}
+
+  /* ===== TEMPLATE 3: Navy ===== */
+  .tpl-navy{background:#fff;}
+  .tpl-navy .resume-header{background:linear-gradient(135deg,#1e3a5f,#0f4c81);color:#fff;padding:32px 36px;position:relative;overflow:hidden;}
+  .tpl-navy .resume-header::after{content:'';position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;border:30px solid rgba(255,255,255,.05);border-radius:50%;}
+  .tpl-navy .resume-name{font-size:28px;font-weight:900;margin-bottom:4px;}
+  .tpl-navy .resume-title{font-size:14px;color:#93c5fd;margin-bottom:14px;}
+  .tpl-navy .resume-contact{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#bfdbfe;}
+  .tpl-navy .resume-body{padding:28px 36px;}
+  .tpl-navy .section-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#1e3a5f;display:flex;align-items:center;gap:8px;margin:20px 0 12px;}
+  .tpl-navy .section-title::after{content:'';flex:1;height:1px;background:#e2e8f0;}
+  .tpl-navy .resume-summary{font-size:13px;line-height:1.7;color:#475569;}
+  .tpl-navy .exp-item{margin-bottom:14px;padding-left:14px;border-left:2px solid #3b82f6;}
+  .tpl-navy .exp-company{font-size:14px;font-weight:700;color:#1e293b;}
+  .tpl-navy .exp-role{font-size:13px;color:#2563eb;font-weight:600;}
+  .tpl-navy .exp-period{font-size:11px;color:#94a3b8;}
+  .tpl-navy .exp-desc{font-size:12px;color:#475569;line-height:1.6;margin-top:4px;}
+  .tpl-navy .skills-list{display:flex;flex-wrap:wrap;gap:6px;}
+  .tpl-navy .skill-tag{background:#dbeafe;color:#1d4ed8;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;}
+  .tpl-navy .edu-item{margin-bottom:12px;}
+  .tpl-navy .edu-course{font-size:14px;font-weight:700;color:#1e293b;}
+  .tpl-navy .edu-inst{font-size:12px;color:#2563eb;}
+  .tpl-navy .edu-period{font-size:11px;color:#94a3b8;}
+
+  /* ===================== PAYMENT ===================== */
+  #page-payment{padding-top:64px;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px;}
+  .payment-container{max-width:520px;width:100%;}
+  .payment-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;text-align:center;}
+  .payment-icon{font-size:56px;margin-bottom:16px;}
+  .payment-price{font-size:48px;font-weight:900;margin:12px 0;}
+  .payment-price small{font-size:20px;color:var(--muted);font-weight:500;}
+  .mp-btn{background:#009ee3;color:#fff;padding:16px 32px;border-radius:12px;border:none;font-size:17px;font-weight:700;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0;transition:.2s;}
+  .mp-btn:hover{background:#007cbf;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,158,227,.4);}
+  .payment-security{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--muted);}
+  .order-summary{background:var(--bg3);border-radius:12px;padding:16px;margin:20px 0;text-align:left;}
+  .order-row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;}
+  .order-row.total{font-weight:700;font-size:16px;border-top:1px solid var(--border);margin-top:8px;padding-top:12px;}
+
+  /* ===================== SUCCESS ===================== */
+  #page-success{padding-top:64px;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 24px;}
+  .success-animation{width:80px;height:80px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 24px;animation:scaleIn .5s ease;}
+
+  /* AI LOADING */
+  .ai-loader{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px;gap:16px;}
+  .ai-spinner{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin 1s linear infinite;}
+  .ai-status{font-size:14px;color:var(--muted);}
+  .ai-dots span{animation:bounce .8s infinite;}
+  .ai-dots span:nth-child(2){animation-delay:.2s;}
+  .ai-dots span:nth-child(3){animation-delay:.4s;}
+
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .2s ease;}
+  .modal{background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:500px;width:100%;padding:32px;animation:scaleIn .2s ease;}
+  .modal-close{float:right;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;}
+
+  /* TOAST */
+  .toast-container{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px;}
+  .toast{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;font-size:14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);animation:slideInRight .3s ease;min-width:280px;}
+  .toast.success{border-color:var(--success);}
+  .toast.error{border-color:var(--error);}
+
+  /* API KEY NOTICE */
+  .api-notice{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:12px;padding:16px;margin-bottom:20px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes scaleIn{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+  @keyframes slideInRight{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;};}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    .builder-layout{grid-template-columns:1fr;}
+    .preview-area{position:static;height:auto;}
+    .dashboard-layout{grid-template-columns:1fr;}
+    .sidebar{position:static;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:640px){
+    .grid-2{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:1fr;}
+    .nav-actions .btn-outline{display:none;}
+    .hero-features{gap:12px;}
+  }
+
+  /* ===================== ADMIN ===================== */
+  #page-admin{padding-top:64px;padding-bottom:64px;}
+  #page-admin-login{padding-top:64px;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px;}
+  .admin-login-card{background:var(--card);border:1px solid rgba(239,68,68,.35);border-radius:20px;padding:40px;width:100%;max-width:400px;text-align:center;}
+  .admin-login-icon{font-size:52px;margin-bottom:12px;}
+  .admin-layout{display:grid;grid-template-columns:260px 1fr;gap:24px;max-width:1440px;margin:0 auto;padding:32px 24px;}
+  .admin-sidebar{background:var(--card);border:1px solid rgba(239,68,68,.25);border-radius:16px;padding:20px;height:fit-content;position:sticky;top:80px;}
+  .admin-badge{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:5px 12px;font-size:10px;font-weight:800;color:#f87171;text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px;display:inline-block;}
+  .admin-sidebar-link{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);transition:.2s;margin-bottom:2px;}
+  .admin-sidebar-link:hover,.admin-sidebar-link.active{background:rgba(239,68,68,.08);color:#f87171;}
+  .admin-content{min-width:0;}
+  .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+  .admin-title{font-size:22px;font-weight:800;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+  .kpi-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;position:relative;overflow:hidden;transition:.2s;}
+  .kpi-card:hover{transform:translateY(-2px);}
+  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;}
+  .kpi-blue::before{background:linear-gradient(90deg,#3b82f6,#818cf8);}
+  .kpi-green::before{background:linear-gradient(90deg,#22c55e,#4ade80);}
+  .kpi-purple::before{background:linear-gradient(90deg,#a855f7,#e879f9);}
+  .kpi-orange::before{background:linear-gradient(90deg,#f97316,#fb923c);}
+  .kpi-icon{font-size:22px;margin-bottom:10px;}
+  .kpi-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;}
+  .kpi-value{font-size:28px;font-weight:900;line-height:1.1;}
+  .kpi-delta{font-size:12px;margin-top:6px;display:flex;align-items:center;gap:4px;}
+  .kpi-delta.up{color:#4ade80;} .kpi-delta.down{color:#f87171;}
+  .charts-row{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px;}
+  .chart-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;}
+  .chart-box-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+  .chart-box-title{font-size:15px;font-weight:700;}
+  .chart-tabs{display:flex;gap:4px;background:var(--bg3);border-radius:8px;padding:3px;}
+  .chart-tab{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);transition:.2s;}
+  .chart-tab.active{background:var(--card);color:var(--white);}
+  .canvas-wrap{position:relative;height:260px;}
+  .admin-table-box{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:20px;}
+  .admin-table-box-head{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);}
+  .admin-table-box-head h3{font-size:15px;font-weight:700;}
+  .admin-table{width:100%;border-collapse:collapse;}
+  .admin-table th{padding:10px 16px;text-align:left;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid var(--border);background:var(--bg3);}
+  .admin-table td{padding:13px 16px;font-size:13px;border-bottom:1px solid rgba(42,42,58,.4);vertical-align:middle;}
+  .admin-table tr:last-child td{border-bottom:none;}
+  .admin-table tr:hover td{background:rgba(255,255,255,.015);}
+  .status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;}
+  .s-approved{background:rgba(34,197,94,.15);color:#4ade80;}
+  .s-pending{background:rgba(234,179,8,.12);color:#facc15;}
+  .s-refunded{background:rgba(239,68,68,.12);color:#f87171;}
+  .s-free{background:rgba(148,163,184,.12);color:#94a3b8;}
+  .user-av{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--blue),#818cf8);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+  .donut-row{display:flex;align-items:center;justify-content:center;gap:28px;}
+  .donut-legend{display:flex;flex-direction:column;gap:10px;}
+  .dl-item{display:flex;align-items:center;gap:8px;font-size:13px;}
+  .dl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+  .search-input{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--white);outline:none;width:200px;}
+  .search-input:focus{border-color:var(--blue);}
+  .admin-section{display:none;}
+  .admin-section.active{display:block;}
+  @media(max-width:1024px){.admin-layout{grid-template-columns:1fr;}.kpi-grid{grid-template-columns:repeat(2,1fr);}.charts-row{grid-template-columns:1fr;}}
+  @media(max-width:640px){.kpi-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <div class="nav-logo">
+    <span>IA</span> Currículo Pro
+  </div>
+  <div class="nav-actions" id="nav-actions">
+    <button class="btn btn-outline btn-sm" onclick="showPage('auth')">Entrar</button>
+    <button class="btn btn-primary btn-sm" onclick="showPage('auth')">Começar Grátis</button>
+  </div>
+</nav>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ==================== PAGE: LANDING ==================== -->
+<div id="page-landing">
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      ✨ Powered by Inteligência Artificial
+    </div>
+    <h1>Crie um currículo<br><span>profissional em minutos</span></h1>
+    <p>A IA reescreve seus textos, corrige a gramática e monta um currículo impecável que chama atenção dos recrutadores.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary btn-lg" onclick="startBuilder()">
+        🚀 Criar Meu Currículo
+      </button>
+      <button class="btn btn-outline btn-lg" onclick="scrollToFeatures()">
+        Ver como funciona
+      </button>
+    </div>
+    <div class="hero-features">
+      <div class="hero-feature">✅ IA GPT-4 integrada</div>
+      <div class="hero-feature">✅ 3 templates modernos</div>
+      <div class="hero-feature">✅ Download em PDF</div>
+      <div class="hero-feature">✅ 100% responsivo</div>
+    </div>
+  </section>
+
+  <section class="features-section" id="features">
+    <div class="section-tag">Funcionalidades</div>
+    <h2 class="section-title">Tudo que você precisa para<br>se destacar no mercado</h2>
+    <p class="section-sub">Ferramentas profissionais que antes custavam caro, agora acessíveis a todos.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>IA Reescreve Tudo</h3>
+        <p>Nossa IA analisa suas informações e reescreve cada seção com linguagem profissional e impactante.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Templates Premium</h3>
+        <p>3 designs criados por especialistas em design e RH, otimizados para ATS e recrutadores.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Formulário Guiado</h3>
+        <p>Passo a passo intuitivo que garante que você não esqueça nenhuma informação importante.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Export em PDF</h3>
+        <p>Baixe seu currículo em PDF de alta qualidade, pronto para enviar ou imprimir.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <h3>Salvar & Editar</h3>
+        <p>Salve múltiplos currículos e edite quando quiser. Seu histórico sempre disponível.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>100% Mobile</h3>
+        <p>Crie seu currículo pelo celular com a mesma qualidade do desktop.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-section">
+    <div class="section-tag">Preço</div>
+    <h2 class="section-title">Simples e justo</h2>
+    <div class="pricing-card">
+      <div style="font-size:13px;background:var(--blue);color:#fff;padding:4px 14px;border-radius:100px;display:inline-block;margin-bottom:8px;">ACESSO TOTAL</div>
+      <div class="pricing-price">R$7,90<span>/currículo</span></div>
+      <p style="color:var(--muted);font-size:14px;">Pague apenas quando quiser baixar o PDF</p>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> Criação ilimitada de currículos</li>
+        <li><span class="check">✓</span> IA GPT-4 para reescrita profissional</li>
+        <li><span class="check">✓</span> 3 templates premium</li>
+        <li><span class="check">✓</span> Pré-visualização em tempo real</li>
+        <li><span class="check">✓</span> Download em PDF de alta qualidade</li>
+        <li><span class="check">✓</span> Salvar e editar quando quiser</li>
+      </ul>
+      <button class="btn btn-primary w-full btn-lg" onclick="startBuilder()">Começar Agora</button>
+    </div>
+  </section>
+
+  <footer style="text-align:center;padding:32px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;">
+    © 2025 Currículo IA Pro · Todos os direitos reservados
+  </footer>
+</div>
+
+<!-- ==================== PAGE: AUTH ==================== -->
+<div id="page-auth" class="hidden">
+  <div class="auth-container" style="margin:0 auto;">
+    <div style="text-align:center;margin-bottom:32px;">
+      <div style="font-size:32px;margin-bottom:8px;">✨</div>
+      <h2 style="font-size:24px;font-weight:800;">Currículo IA Pro</h2>
+      <p style="color:var(--muted);font-size:14px;">Entre para criar e salvar seus currículos</p>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchAuthTab('login')" id="tab-login">Entrar</div>
+        <div class="auth-tab" onclick="switchAuthTab('register')" id="tab-register">Cadastrar</div>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="form-login">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="seu@email.com">
+        </div>
+        <div class="input-group">
+          <label>Senha</label>
+          <input type="password" id="login-password" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary w-full" style="margin-top:8px;" onclick="doLogin()">Entrar</button>
+        <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:16px;">
+          Não tem conta? <a href="#" onclick="switchAuthTab('register')" style="color:var(--blue);">Cadastre-se grátis</a>
+        </p>
+        <div style="margin-top:16px;text-align:center;">
+          <button class="btn btn-ghost btn-sm" onclick="demoLogin()">🎭 Entrar como Demo</button>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="form-register" class="hidden">
+        <div class="input-group">
+          <label>Nome Completo</label>
+          <input type="text" id="reg-name" placeholder="Seu nome completo">
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="seu@email.com">
+        </div>
+        <div class="input-group">
+          <label>Senha</label>
+          <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres">
+        </div>
+        <button class="btn btn-primary w-full" style="margin-top:8px;" onclick="doRegister()">Criar Conta Grátis</button>
+        <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:16px;">
+          Já tem conta? <a href="#" onclick="switchAuthTab('login')" style="color:var(--blue);">Entrar</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: DASHBOARD ==================== -->
+<div id="page-dashboard" class="hidden">
+  <div class="dashboard-layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="dash-avatar">U</div>
+        <div class="sidebar-name" id="dash-name">Usuário</div>
+        <div class="sidebar-email" id="dash-email">email@exemplo.com</div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="sidebar-link active" onclick="showDashTab('overview')">
+          <span class="icon">📊</span> Visão Geral
+        </div>
+        <div class="sidebar-link" onclick="showDashTab('resumes')">
+          <span class="icon">📄</span> Meus Currículos
+        </div>
+        <div class="sidebar-link" onclick="startBuilder()">
+          <span class="icon">➕</span> Novo Currículo
+        </div>
+        <div class="sidebar-link" onclick="showDashTab('settings')">
+          <span class="icon">⚙️</span> Configurações
+        </div>
+        <div class="sidebar-link" onclick="doLogout()" style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px;">
+          <span class="icon">🚪</span> Sair
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="dashboard-content">
+
+      <!-- OVERVIEW TAB -->
+      <div id="dash-overview">
+        <div class="dashboard-header">
+          <div>
+            <div class="dashboard-title">Olá, <span id="dash-greeting">Usuário</span>! 👋</div>
+            <div style="color:var(--muted);font-size:14px;">Aqui está o resumo dos seus currículos</div>
+          </div>
+          <button class="btn btn-primary" onclick="startBuilder()">➕ Novo Currículo</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Currículos Criados</div>
+            <div class="stat-value" id="stat-total">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">PDFs Baixados</div>
+            <div class="stat-value" id="stat-downloads">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Último Acesso</div>
+            <div class="stat-value" style="font-size:18px;" id="stat-last">—</div>
+          </div>
+        </div>
+        <div style="margin-top:24px;">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">Currículos Recentes</h3>
+          <div class="resume-grid" id="recent-resumes-grid"></div>
+        </div>
+      </div>
+
+      <!-- RESUMES TAB -->
+      <div id="dash-resumes" class="hidden">
+        <div class="dashboard-header">
+          <div class="dashboard-title">Meus Currículos</div>
+          <button class="btn btn-primary" onclick="startBuilder()">➕ Novo</button>
+        </div>
+        <div class="resume-grid" id="all-resumes-grid"></div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="dash-settings" class="hidden">
+        <div class="dashboard-title" style="margin-bottom:24px;">Configurações</div>
+        <div class="card" style="max-width:500px;">
+          <h3 style="margin-bottom:16px;font-size:16px;font-weight:700;">🔑 Chave API OpenAI</h3>
+          <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Configure sua chave para usar a IA de reescrita de currículos.</p>
+          <div class="input-group">
+            <label>OpenAI API Key</label>
+            <input type="password" id="setting-api-key" placeholder="sk-...">
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="saveApiKey()">Salvar Chave</button>
+          <p style="color:var(--muted);font-size:12px;margin-top:8px;">Sua chave é armazenada localmente e nunca enviada a nossos servidores.</p>
+        </div>
+        <div class="card" style="max-width:500px;margin-top:16px;">
+          <h3 style="margin-bottom:16px;font-size:16px;font-weight:700;">💳 Mercado Pago</h3>
+          <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Configure seu Public Key do Mercado Pago para processar pagamentos.</p>
+          <div class="input-group">
+            <label>Mercado Pago Public Key</label>
+            <input type="text" id="setting-mp-key" placeholder="APP_USR-...">
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="saveMPKey()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: BUILDER ==================== -->
+<div id="page-builder" class="hidden">
+  <div class="builder-layout">
+    <!-- FORM AREA -->
+    <div class="builder-form-area">
+      <div style="margin-bottom:20px;">
+        <button class="btn btn-ghost btn-sm" onclick="goBack()">← Voltar</button>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-labels">
+          <span id="step-label">Etapa 1 de 9</span>
+          <span id="step-name">Dados Pessoais</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:11%"></div>
+        </div>
+        <div class="step-indicator" id="step-indicator"></div>
+      </div>
+
+      <!-- STEP 1: Personal Info -->
+      <div class="form-card" id="step-1">
+        <h2>👤 Dados Pessoais</h2>
+        <p class="step-desc">Comece com suas informações básicas de contato</p>
+        <div class="grid-2">
+          <div class="input-group">
+            <label>Nome Completo *</label>
+            <input type="text" id="f-name" placeholder="João Silva" oninput="updatePreview()">
+          </div>
+          <div class="input-group">
+            <label>Cargo Desejado *</label>
+            <input type="text" id="f-role" placeholder="Desenvolvedor Full Stack" oninput="updatePreview()">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="input-group">
+            <label>Telefone</label>
+            <input type="tel" id="f-phone" placeholder="(11) 99999-9999" oninput="updatePreview()">
+          </div>
+          <div class="input-group">
+            <label>Email *</label>
+            <input type="email" id="f-email" placeholder="joao@email.com" oninput="updatePreview()">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Cidade / Estado</label>
+          <input type="text" id="f-location" placeholder="São Paulo, SP" oninput="updatePreview()">
+        </div>
+        <div class="input-group">
+          <label>LinkedIn (opcional)</label>
+          <input type="text" id="f-linkedin" placeholder="linkedin.com/in/joaosilva" oninput="updatePreview()">
+        </div>
+        <div class="form-nav">
+          <div></div>
+          <button class="btn btn-primary" onclick="nextStep()">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Summary -->
+      <div class="form-card hidden" id="step-2">
+        <h2>📝 Resumo Profissional</h2>
+        <p class="step-desc">Escreva um breve resumo sobre você. A IA irá melhorar o texto depois.</p>
+        <div class="input-group">
+          <label>Resumo Profissional</label>
+          <textarea id="f-summary" rows="6" placeholder="Profissional com X anos de experiência em... Especializado em... Busco oportunidade para..." oninput="updatePreview()"></textarea>
+        </div>
+        <p style="font-size:12px;color:var(--muted);">💡 Dica: Não precisa ser perfeito — a IA vai reescrever profissionalmente!</p>
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Experience -->
+      <div class="form-card hidden" id="step-3">
+        <h2>💼 Experiências Profissionais</h2>
+        <p class="step-desc">Adicione suas experiências mais relevantes</p>
+        <div id="experiences-container"></div>
+        <button class="add-entry-btn" onclick="addExperience()">+ Adicionar Experiência</button>
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Education -->
+      <div class="form-card hidden" id="step-4">
+        <h2>🎓 Formação Acadêmica</h2>
+        <p class="step-desc">Adicione sua formação educacional</p>
+        <div id="education-container"></div>
+        <button class="add-entry-btn" onclick="addEducation()">+ Adicionar Formação</button>
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Skills -->
+      <div class="form-card hidden" id="step-5">
+        <h2>⚡ Habilidades</h2>
+        <p class="step-desc">Adicione suas habilidades técnicas e comportamentais</p>
+        <div class="input-group">
+          <label>Habilidades Técnicas (pressione Enter para adicionar)</label>
+          <div class="tag-input-container" id="skills-tags" onclick="document.getElementById('skill-input').focus()">
+            <input type="text" class="tag-input" id="skill-input" placeholder="Ex: JavaScript, React, Python..." onkeydown="handleTagInput(event,'skills')">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Habilidades Comportamentais (pressione Enter para adicionar)</label>
+          <div class="tag-input-container" id="soft-tags" onclick="document.getElementById('soft-input').focus()">
+            <input type="text" class="tag-input" id="soft-input" placeholder="Ex: Liderança, Comunicação..." onkeydown="handleTagInput(event,'soft')">
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 6: Languages -->
+      <div class="form-card hidden" id="step-6">
+        <h2>🌍 Idiomas</h2>
+        <p class="step-desc">Informe os idiomas que você domina</p>
+        <div id="languages-container"></div>
+        <button class="add-entry-btn" onclick="addLanguage()">+ Adicionar Idioma</button>
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 7: Courses -->
+      <div class="form-card hidden" id="step-7">
+        <h2>📜 Cursos & Certificações</h2>
+        <p class="step-desc">Adicione cursos e certificações relevantes</p>
+        <div id="courses-container"></div>
+        <button class="add-entry-btn" onclick="addCourse()">+ Adicionar Curso</button>
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 8: AI Processing -->
+      <div class="form-card hidden" id="step-8">
+        <h2>🤖 Processamento com IA</h2>
+        <p class="step-desc">A inteligência artificial vai aprimorar seu currículo</p>
+
+        <div class="api-notice">
+          <span>ℹ️</span>
+          <div>
+            <strong>Como funciona:</strong> Configure sua OpenAI API Key nas configurações para usar o GPT-4. 
+            Sem a chave, usaremos nossa IA local para melhorar o texto.
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div style="background:var(--bg3);border-radius:12px;padding:16px;">
+            <p style="font-size:14px;font-weight:600;margin-bottom:12px;">A IA irá:</p>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);">
+              <div>✅ Reescrever o resumo profissional com linguagem impactante</div>
+              <div>✅ Melhorar descrição de cada experiência</div>
+              <div>✅ Corrigir gramática e ortografia</div>
+              <div>✅ Organizar informações estrategicamente</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ai-status-area">
+          <button class="btn btn-primary w-full btn-lg" onclick="processWithAI()">
+            🤖 Processar com IA
+          </button>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" id="btn-to-step9" onclick="nextStep()" style="display:none">Ver Resultado →</button>
+        </div>
+      </div>
+
+      <!-- STEP 9: Final -->
+      <div class="form-card hidden" id="step-9">
+        <h2>🎉 Currículo Pronto!</h2>
+        <p class="step-desc">Seu currículo foi criado com sucesso. Escolha um template e faça o download.</p>
+
+        <div style="background:var(--bg3);border-radius:12px;padding:20px;margin-bottom:20px;">
+          <p style="font-size:14px;font-weight:600;margin-bottom:16px;">Escolha o Template:</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div class="template-option active" onclick="selectTemplate(1)" id="tpl-opt-1" style="background:linear-gradient(135deg,#1e293b,#0f172a);height:80px;border-radius:10px;border:2px solid var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;transition:.2s;">Dark Pro</div>
+            <div class="template-option" onclick="selectTemplate(2)" id="tpl-opt-2" style="background:linear-gradient(135deg,#f8fafc,#e2e8f0);height:80px;border-radius:10px;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#1e293b;font-size:12px;font-weight:600;transition:.2s;">Clean White</div>
+            <div class="template-option" onclick="selectTemplate(3)" id="tpl-opt-3" style="background:linear-gradient(135deg,#1e3a5f,#0f4c81);height:80px;border-radius:10px;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;transition:.2s;">Navy Blue</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <button class="btn btn-success btn-lg w-full" onclick="initiateDownload()">
+            💾 Baixar PDF — R$7,90
+          </button>
+          <button class="btn btn-outline w-full" onclick="saveResume()">
+            📋 Salvar no Dashboard (grátis)
+          </button>
+        </div>
+
+        <div class="form-nav" style="margin-top:16px;">
+          <button class="btn btn-outline" onclick="prevStep()">← Anterior</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREVIEW AREA -->
+    <div class="preview-area">
+      <div class="preview-panel">
+        <div class="preview-header">
+          <h3>👁 Pré-visualização</h3>
+          <div style="font-size:12px;color:var(--muted);">Atualização em tempo real</div>
+        </div>
+        <div id="preview-doc" class="preview-doc tpl-dark">
+          <div style="padding:40px;text-align:center;color:#94a3b8;">
+            <div style="font-size:40px;margin-bottom:12px;">📄</div>
+            <p>Preencha o formulário para ver a pré-visualização do seu currículo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: PAYMENT ==================== -->
+<div id="page-payment" class="hidden">
+  <div class="payment-container" style="margin:0 auto;">
+    <div class="payment-card">
+      <div class="payment-icon">🔒</div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">Baixar meu currículo</h2>
+      <p style="color:var(--muted);font-size:14px;">Pagamento seguro via Mercado Pago</p>
+
+      <div class="payment-price">R$ 7,90<small> único</small></div>
+
+      <div class="order-summary">
+        <div class="order-row">
+          <span>📄 Download PDF — Currículo IA Pro</span>
+          <span>R$ 7,90</span>
+        </div>
+        <div class="order-row">
+          <span>✨ Processamento com IA</span>
+          <span style="color:var(--success);">INCLUSO</span>
+        </div>
+        <div class="order-row total">
+          <span>Total</span>
+          <span>R$ 7,90</span>
+        </div>
+      </div>
+
+      <button class="mp-btn" onclick="processMercadoPago()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        Pagar com Mercado Pago
+      </button>
+
+      <div id="payment-alternatives">
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Ou pague com:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn btn-outline" onclick="payWithPix()">PIX</button>
+          <button class="btn btn-outline" onclick="payWithCard()">Cartão</button>
+        </div>
+      </div>
+
+      <div class="payment-security">
+        <span>🔒</span>
+        <span>Pagamento 100% seguro e criptografado</span>
+      </div>
+
+      <button class="btn btn-ghost btn-sm w-full" style="margin-top:12px;" onclick="showPage('builder')">← Voltar ao currículo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: SUCCESS ==================== -->
+<div id="page-success" class="hidden">
+  <div style="max-width:500px;margin:0 auto;padding:80px 24px;">
+    <div class="success-animation">✓</div>
+    <h2 style="font-size:28px;font-weight:800;margin-bottom:12px;">Pagamento Confirmado!</h2>
+    <p style="color:var(--muted);font-size:16px;margin-bottom:32px;">Seu currículo está pronto para download.</p>
+    <button class="btn btn-success btn-lg w-full" onclick="downloadPDF()">
+      ⬇️ Baixar Currículo em PDF
+    </button>
+    <button class="btn btn-outline w-full" style="margin-top:12px;" onclick="showPage('dashboard')">
+      Ir para o Dashboard
+    </button>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PIX ==================== -->
+<div id="modal-pix" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-pix')">×</button>
+    <h3 style="font-size:20px;font-weight:800;margin-bottom:16px;">Pagar com PIX</h3>
+    <div style="text-align:center;padding:20px;">
+      <div style="width:180px;height:180px;background:var(--bg3);border-radius:12px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:60px;">📱</div>
+      <p style="font-weight:700;font-size:18px;margin-bottom:4px;">R$ 7,90</p>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Escaneie o QR Code ou copie a chave</p>
+      <div style="background:var(--bg3);border-radius:8px;padding:10px;font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:16px;">
+        00020126580014BR.GOV.BCB.PIX0136...curriculo-ia-pro@pix.com.br
+      </div>
+      <button class="btn btn-primary w-full" onclick="simulatePayment()">✅ Simular Pagamento Aprovado</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CARD ==================== -->
+<div id="modal-card" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-card')">×</button>
+    <h3 style="font-size:20px;font-weight:800;margin-bottom:16px;">Pagar com Cartão</h3>
+    <div class="input-group">
+      <label>Número do Cartão</label>
+      <input type="text" placeholder="0000 0000 0000 0000" maxlength="19">
+    </div>
+    <div class="grid-2">
+      <div class="input-group">
+        <label>Validade</label>
+        <input type="text" placeholder="MM/AA">
+      </div>
+      <div class="input-group">
+        <label>CVV</label>
+        <input type="text" placeholder="123">
+      </div>
+    </div>
+    <div class="input-group">
+      <label>Nome no Cartão</label>
+      <input type="text" placeholder="JOAO SILVA">
+    </div>
+    <button class="btn btn-primary w-full" onclick="simulatePayment()">Pagar R$ 7,90</button>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: ADMIN LOGIN ==================== -->
+<div id="page-admin-login" class="hidden">
+  <div class="admin-login-card">
+    <div class="admin-login-icon">🛡️</div>
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px;">Painel Administrativo</h2>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:28px;">Acesso restrito. Insira a senha de administrador.</p>
+    <div class="input-group" style="text-align:left;">
+      <label>Senha de Admin</label>
+      <input type="password" id="admin-pass-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkAdminPass()">
+    </div>
+    <button class="btn btn-primary w-full" onclick="checkAdminPass()">Acessar Painel</button>
+    <div id="admin-pass-error" style="display:none;color:#f87171;font-size:13px;margin-top:12px;">❌ Senha incorreta</div>
+    <button class="btn btn-ghost btn-sm w-full" style="margin-top:16px;" onclick="showPage('landing')">← Voltar ao site</button>
+    <p style="color:var(--muted);font-size:11px;margin-top:16px;">💡 Senha padrão: <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;">admin123</code></p>
+  </div>
+</div>
+
+<!-- ==================== PAGE: ADMIN ==================== -->
+<div id="page-admin" class="hidden">
+  <div class="admin-layout">
+
+    <!-- ADMIN SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="admin-badge">⚡ Admin</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Painel de Controle</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:20px;">Currículo IA Pro</div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div class="admin-sidebar-link active" onclick="adminTab('overview')" id="alink-overview">
+          <span>📊</span> Visão Geral
+        </div>
+        <div class="admin-sidebar-link" onclick="adminTab('revenue')" id="alink-revenue">
+          <span>💰</span> Receita
+        </div>
+        <div class="admin-sidebar-link" onclick="adminTab('users')" id="alink-users">
+          <span>👥</span> Usuários
+        </div>
+        <div class="admin-sidebar-link" onclick="adminTab('transactions')" id="alink-transactions">
+          <span>💳</span> Transações
+        </div>
+        <div class="admin-sidebar-link" onclick="adminTab('resumes')" id="alink-resumes">
+          <span>📄</span> Currículos
+        </div>
+        <div class="admin-sidebar-link" onclick="adminTab('settings')" id="alink-settings">
+          <span>⚙️</span> Configurações
+        </div>
+        <div class="admin-sidebar-link" style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px;" onclick="adminLogout()">
+          <span>🚪</span> Sair do Admin
+        </div>
+      </div>
+
+      <div style="margin-top:24px;padding:14px;background:var(--bg3);border-radius:10px;">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">ÚLTIMA ATUALIZAÇÃO</div>
+        <div style="font-size:13px;font-weight:600;" id="admin-last-update">—</div>
+      </div>
+    </div>
+
+    <!-- ADMIN CONTENT -->
+    <div class="admin-content">
+
+      <!-- ===== OVERVIEW ===== -->
+      <div class="admin-section active" id="asec-overview">
+        <div class="admin-header">
+          <div>
+            <div class="admin-title">📊 Visão Geral</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:2px;">Dashboard de performance do SaaS</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="exportCSV()">⬇️ Exportar CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="loadAdminData()">🔄 Atualizar</button>
+          </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card kpi-green">
+            <div class="kpi-icon">💰</div>
+            <div class="kpi-label">Receita Total</div>
+            <div class="kpi-value" id="kpi-revenue">R$ 0</div>
+            <div class="kpi-delta up" id="kpi-revenue-delta">— este mês</div>
+          </div>
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-icon">📄</div>
+            <div class="kpi-label">PDFs Vendidos</div>
+            <div class="kpi-value" id="kpi-pdfs">0</div>
+            <div class="kpi-delta up" id="kpi-pdfs-delta">— downloads</div>
+          </div>
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-icon">👥</div>
+            <div class="kpi-label">Usuários Cadastrados</div>
+            <div class="kpi-value" id="kpi-users">0</div>
+            <div class="kpi-delta up" id="kpi-users-delta">— ativos</div>
+          </div>
+          <div class="kpi-card kpi-orange">
+            <div class="kpi-icon">📝</div>
+            <div class="kpi-label">Currículos Criados</div>
+            <div class="kpi-value" id="kpi-resumes">0</div>
+            <div class="kpi-delta up" id="kpi-resumes-delta">— total</div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="charts-row">
+          <div class="chart-box">
+            <div class="chart-box-header">
+              <span class="chart-box-title">📈 Receita Mensal</span>
+              <div class="chart-tabs">
+                <div class="chart-tab active" onclick="switchChart('monthly',this)">Mensal</div>
+                <div class="chart-tab" onclick="switchChart('weekly',this)">Semanal</div>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="chart-revenue"></canvas>
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-box-header">
+              <span class="chart-box-title">🍩 Templates</span>
+            </div>
+            <div class="canvas-wrap" style="height:220px;">
+              <canvas id="chart-templates"></canvas>
+            </div>
+            <div class="donut-row" style="margin-top:12px;">
+              <div class="donut-legend" id="donut-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT TRANSACTIONS -->
+        <div class="admin-table-box">
+          <div class="admin-table-box-head">
+            <h3>💳 Transações Recentes</h3>
+            <button class="btn btn-ghost btn-sm" onclick="adminTab('transactions')">Ver todas →</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table" id="tbl-recent-tx"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REVENUE ===== -->
+      <div class="admin-section" id="asec-revenue">
+        <div class="admin-header">
+          <div class="admin-title">💰 Análise de Receita</div>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="kpi-card kpi-green">
+            <div class="kpi-label">Receita Total</div>
+            <div class="kpi-value" id="rev-total">R$ 0,00</div>
+            <div class="kpi-delta up">Desde o início</div>
+          </div>
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-label">Receita Este Mês</div>
+            <div class="kpi-value" id="rev-month">R$ 0,00</div>
+            <div class="kpi-delta" id="rev-month-delta">—</div>
+          </div>
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-label">Ticket Médio</div>
+            <div class="kpi-value">R$ 7,90</div>
+            <div class="kpi-delta up">Por download</div>
+          </div>
+        </div>
+        <div class="chart-box" style="margin-bottom:20px;">
+          <div class="chart-box-header">
+            <span class="chart-box-title">📊 Receita por Período</span>
+          </div>
+          <div class="canvas-wrap" style="height:320px;">
+            <canvas id="chart-revenue-full"></canvas>
+          </div>
+        </div>
+        <div class="admin-table-box">
+          <div class="admin-table-box-head"><h3>Histórico Completo de Receita</h3></div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table" id="tbl-revenue-history"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== USERS ===== -->
+      <div class="admin-section" id="asec-users">
+        <div class="admin-header">
+          <div class="admin-title">👥 Usuários Cadastrados</div>
+          <input class="search-input" placeholder="🔍 Buscar usuário..." oninput="filterUsers(this.value)">
+        </div>
+        <div class="admin-table-box">
+          <div class="admin-table-box-head">
+            <h3>Lista de Usuários</h3>
+            <span id="users-count" style="font-size:13px;color:var(--muted);">0 usuários</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table" id="tbl-users"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TRANSACTIONS ===== -->
+      <div class="admin-section" id="asec-transactions">
+        <div class="admin-header">
+          <div class="admin-title">💳 Histórico de Transações</div>
+          <div style="display:flex;gap:8px;">
+            <select id="tx-filter-status" onchange="renderTransactions()" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--white);font-size:13px;">
+              <option value="all">Todos os status</option>
+              <option value="approved">Aprovado</option>
+              <option value="pending">Pendente</option>
+              <option value="refunded">Reembolsado</option>
+            </select>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV()">⬇️ CSV</button>
+          </div>
+        </div>
+        <div class="admin-table-box">
+          <div style="overflow-x:auto;">
+            <table class="admin-table" id="tbl-transactions"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== RESUMES ===== -->
+      <div class="admin-section" id="asec-resumes">
+        <div class="admin-header">
+          <div class="admin-title">📄 Todos os Currículos</div>
+          <input class="search-input" placeholder="🔍 Buscar currículo..." oninput="filterResumes(this.value)">
+        </div>
+        <div class="admin-table-box">
+          <div style="overflow-x:auto;">
+            <table class="admin-table" id="tbl-all-resumes"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS ===== -->
+      <div class="admin-section" id="asec-settings">
+        <div class="admin-header">
+          <div class="admin-title">⚙️ Configurações do Admin</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:800px;">
+          <div class="chart-box">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;">🔑 Senha do Admin</h3>
+            <div class="input-group">
+              <label>Nova Senha</label>
+              <input type="password" id="new-admin-pass" placeholder="Nova senha">
+            </div>
+            <div class="input-group">
+              <label>Confirmar Senha</label>
+              <input type="password" id="confirm-admin-pass" placeholder="Confirmar">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="changeAdminPass()">Alterar Senha</button>
+          </div>
+          <div class="chart-box">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;">💰 Preço do PDF</h3>
+            <div class="input-group">
+              <label>Preço (R$)</label>
+              <input type="number" id="admin-price" step="0.01" min="0" placeholder="7.90" value="7.90">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="saveAdminPrice()">Salvar Preço</button>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px;">Preço atual exibido no checkout.</p>
+          </div>
+          <div class="chart-box" style="grid-column:1/-1;">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">🗃️ Dados de Demonstração</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Popule o painel com dados fictícios para demonstração/teste.</p>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="generateDemoData()">🎭 Gerar Dados Demo</button>
+              <button class="btn btn-ghost btn-sm" onclick="clearAllData()" style="color:var(--error);">🗑️ Limpar Tudo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+// ===================== STATE =====================
+const state = {
+  currentPage: 'landing',
+  currentStep: 1,
+  totalSteps: 9,
+  currentTemplate: 1,
+  aiProcessed: false,
+  currentUser: null,
+  formData: {
+    name:'', role:'', phone:'', email:'', location:'', linkedin:'',
+    summary:'', aiSummary:'',
+    experiences: [],
+    education: [],
+    skills: [], softSkills: [],
+    languages: [],
+    courses: []
+  }
+};
+
+// ===================== STORAGE =====================
+function getUsers() { return JSON.parse(localStorage.getItem('cia_users') || '[]'); }
+function saveUsers(u) { localStorage.setItem('cia_users', JSON.stringify(u)); }
+function getResumes() { return JSON.parse(localStorage.getItem('cia_resumes') || '[]'); }
+function saveResumes(r) { localStorage.setItem('cia_resumes', JSON.stringify(r)); }
+function getCurrentUser() { return JSON.parse(localStorage.getItem('cia_current_user') || 'null'); }
+function setCurrentUser(u) { localStorage.setItem('cia_current_user', JSON.stringify(u)); }
+function getApiKey() { return localStorage.getItem('cia_openai_key') || ''; }
+function getMPKey() { return localStorage.getItem('cia_mp_key') || ''; }
+
+// ===================== PAGE ROUTING =====================
+function showPage(page) {
+  document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
+  document.getElementById('page-' + page).classList.remove('hidden');
+  state.currentPage = page;
+  window.scrollTo(0, 0);
+  updateNav();
+}
+
+function updateNav() {
+  const user = getCurrentUser();
+  const nav = document.getElementById('nav-actions');
+  if (user) {
+    nav.innerHTML = `
+      <span style="font-size:13px;color:var(--muted);">Olá, ${user.name.split(' ')[0]}</span>
+      <button class="btn btn-outline btn-sm" onclick="showPage('dashboard')">Dashboard</button>
+      <button class="btn btn-primary btn-sm" onclick="startBuilder()">+ Novo Currículo</button>
+    `;
+  } else {
+    nav.innerHTML = `
+      <button class="btn btn-outline btn-sm" onclick="showPage('auth')">Entrar</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('auth')">Começar Grátis</button>
+    `;
+  }
+}
+
+function startBuilder() {
+  const user = getCurrentUser();
+  if (!user) {
+    showPage('auth');
+    showToast('info', 'Faça login para criar seu currículo!');
+    return;
+  }
+  state.currentStep = 1;
+  state.aiProcessed = false;
+  resetForm();
+  showPage('builder');
+  goToStep(1);
+  initBuilderEntries();
+}
+
+function goBack() {
+  const user = getCurrentUser();
+  showPage(user ? 'dashboard' : 'landing');
+}
+
+// ===================== AUTH =====================
+function switchAuthTab(tab) {
+  document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('form-register').classList.toggle('hidden', tab !== 'register');
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-password').value;
+  if (!email || !pass) { showToast('error', 'Preencha email e senha'); return; }
+  const users = getUsers();
+  const user = users.find(u => u.email === email && u.password === btoa(pass));
+  if (!user) { showToast('error', 'Email ou senha incorretos'); return; }
+  setCurrentUser(user);
+  showToast('success', `Bem-vindo de volta, ${user.name.split(' ')[0]}!`);
+  loadDashboard();
+  showPage('dashboard');
+}
+
+function doRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass = document.getElementById('reg-password').value;
+  if (!name || !email || !pass) { showToast('error', 'Preencha todos os campos'); return; }
+  if (pass.length < 6) { showToast('error', 'Senha deve ter ao menos 6 caracteres'); return; }
+  const users = getUsers();
+  if (users.find(u => u.email === email)) { showToast('error', 'Email já cadastrado'); return; }
+  const user = { id: Date.now(), name, email, password: btoa(pass), createdAt: new Date().toISOString() };
+  users.push(user);
+  saveUsers(users);
+  setCurrentUser(user);
+  showToast('success', `Conta criada! Bem-vindo, ${name.split(' ')[0]}!`);
+  loadDashboard();
+  showPage('dashboard');
+}
+
+function demoLogin() {
+  const user = { id: 999, name: 'Demo User', email: 'demo@curriculo.ia', createdAt: new Date().toISOString() };
+  setCurrentUser(user);
+  // Add demo resumes
+  const resumes = getResumes();
+  if (!resumes.find(r => r.userId === 999)) {
+    const demoResumes = [
+      { id: 1, userId: 999, title: 'Desenvolvedor Full Stack', template: 1, createdAt: new Date().toISOString(), data: { name:'Demo User', role:'Desenvolvedor Full Stack', email:'demo@email.com', location:'São Paulo, SP', summary:'Profissional com 5 anos de experiência.' } },
+      { id: 2, userId: 999, title: 'Analista de Dados', template: 2, createdAt: new Date(Date.now()-86400000).toISOString(), data: { name:'Demo User', role:'Analista de Dados', email:'demo@email.com', location:'Rio de Janeiro, RJ', summary:'Especialista em análise de dados.' } }
+    ];
+    demoResumes.forEach(r => resumes.push(r));
+    saveResumes(resumes);
+  }
+  showToast('success', 'Entrando como Demo!');
+  loadDashboard();
+  showPage('dashboard');
+}
+
+function doLogout() {
+  localStorage.removeItem('cia_current_user');
+  updateNav();
+  showPage('landing');
+  showToast('info', 'Você saiu da sua conta');
+}
+
+// ===================== DASHBOARD =====================
+function loadDashboard() {
+  const user = getCurrentUser();
+  if (!user) return;
+  document.getElementById('dash-avatar').textContent = user.name[0].toUpperCase();
+  document.getElementById('dash-name').textContent = user.name;
+  document.getElementById('dash-email').textContent = user.email;
+  document.getElementById('dash-greeting').textContent = user.name.split(' ')[0];
+
+  const resumes = getResumes().filter(r => r.userId === user.id);
+  document.getElementById('stat-total').textContent = resumes.length;
+  document.getElementById('stat-downloads').textContent = resumes.filter(r => r.downloaded).length;
+  document.getElementById('stat-last').textContent = new Date().toLocaleDateString('pt-BR');
+
+  renderResumeCards('recent-resumes-grid', resumes.slice(-4).reverse());
+  renderResumeCards('all-resumes-grid', resumes.reverse());
+
+  const apiKey = getApiKey();
+  if (apiKey) document.getElementById('setting-api-key').value = apiKey;
+  const mpKey = localStorage.getItem('cia_mp_key') || '';
+  if (mpKey) document.getElementById('setting-mp-key').value = mpKey;
+}
+
+function renderResumeCards(containerId, resumes) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  if (resumes.length === 0) {
+    container.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">
+      <div style="font-size:40px;margin-bottom:12px;">📄</div>
+      <p>Nenhum currículo ainda.</p>
+      <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="startBuilder()">Criar Primeiro Currículo</button>
+    </div>`;
+    return;
+  }
+  const tplIcons = {1:'🌑',2:'⬜',3:'🔷'};
+  container.innerHTML = resumes.map(r => `
+    <div class="resume-card" onclick="editResume(${r.id})">
+      <div class="resume-card-preview" style="background:${r.template===1?'linear-gradient(135deg,#1e293b,#0f172a)':r.template===2?'linear-gradient(135deg,#f8fafc,#e2e8f0)':'linear-gradient(135deg,#1e3a5f,#0f4c81)'}">
+        <span style="font-size:36px;">${tplIcons[r.template]||'📄'}</span>
+        <div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.5);border-radius:6px;padding:2px 8px;font-size:11px;color:#fff">Template ${r.template}</div>
+      </div>
+      <div class="resume-card-body">
+        <div class="resume-card-title">${r.title || r.data?.role || 'Currículo'}</div>
+        <div class="resume-card-date">${new Date(r.createdAt).toLocaleDateString('pt-BR')}</div>
+        <div class="resume-card-actions">
+          <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();editResume(${r.id})">✏️ Editar</button>
+          <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();downloadResumeById(${r.id})">⬇️ PDF</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showDashTab(tab) {
+  document.querySelectorAll('[id^="dash-"]').forEach(el => {
+    if (el.id !== 'dash-avatar' && el.id !== 'dash-name' && el.id !== 'dash-email' && el.id !== 'dash-greeting') {
+      el.classList.add('hidden');
+    }
+  });
+  document.getElementById('dash-' + tab).classList.remove('hidden');
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+}
+
+function saveApiKey() {
+  const key = document.getElementById('setting-api-key').value.trim();
+  localStorage.setItem('cia_openai_key', key);
+  showToast('success', 'API Key salva!');
+}
+
+function saveMPKey() {
+  const key = document.getElementById('setting-mp-key').value.trim();
+  localStorage.setItem('cia_mp_key', key);
+  showToast('success', 'Mercado Pago configurado!');
+}
+
+// ===================== BUILDER STEPS =====================
+const stepNames = ['Dados Pessoais','Resumo Profissional','Experiências','Formação','Habilidades','Idiomas','Cursos','Processamento IA','Finalização'];
+
+function goToStep(step) {
+  for (let i = 1; i <= state.totalSteps; i++) {
+    document.getElementById('step-' + i).classList.toggle('hidden', i !== step);
+  }
+  state.currentStep = step;
+  const pct = Math.round((step / state.totalSteps) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('step-label').textContent = `Etapa ${step} de ${state.totalSteps}`;
+  document.getElementById('step-name').textContent = stepNames[step - 1] || '';
+  renderStepDots();
+  updatePreview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderStepDots() {
+  const container = document.getElementById('step-indicator');
+  container.innerHTML = Array.from({length:state.totalSteps}, (_, i) => {
+    const n = i + 1;
+    const cls = n < state.currentStep ? 'done' : n === state.currentStep ? 'active' : '';
+    return `<div class="step-dot ${cls}"></div>`;
+  }).join('');
+}
+
+function nextStep() {
+  if (state.currentStep < state.totalSteps) goToStep(state.currentStep + 1);
+}
+
+function prevStep() {
+  if (state.currentStep > 1) goToStep(state.currentStep - 1);
+}
+
+function resetForm() {
+  state.formData = {
+    name:'', role:'', phone:'', email:'', location:'', linkedin:'',
+    summary:'', aiSummary:'',
+    experiences:[], education:[], skills:[], softSkills:[], languages:[], courses:[]
+  };
+  state.aiProcessed = false;
+  document.getElementById('btn-to-step9').style.display = 'none';
+  document.getElementById('ai-status-area').innerHTML = `<button class="btn btn-primary w-full btn-lg" onclick="processWithAI()">🤖 Processar com IA</button>`;
+}
+
+function initBuilderEntries() {
+  if (!document.querySelector('#experiences-container .entry-block')) addExperience();
+  if (!document.querySelector('#education-container .entry-block')) addEducation();
+  if (!document.querySelector('#languages-container .entry-block')) addLanguage();
+}
+
+// ===================== DYNAMIC ENTRIES =====================
+let expCount = 0, eduCount = 0, langCount = 0, courseCount = 0;
+
+function addExperience() {
+  expCount++;
+  const id = 'exp-' + expCount;
+  const c = document.getElementById('experiences-container');
+  c.insertAdjacentHTML('beforeend', `
+    <div class="entry-block" id="${id}">
+      <button class="remove-btn" onclick="removeEntry('${id}')">🗑</button>
+      <div class="grid-2">
+        <div class="input-group">
+          <label>Cargo</label>
+          <input type="text" placeholder="Desenvolvedor Senior" oninput="updatePreview()">
+        </div>
+        <div class="input-group">
+          <label>Empresa</label>
+          <input type="text" placeholder="Tech Corp" oninput="updatePreview()">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="input-group">
+          <label>Início</label>
+          <input type="text" placeholder="Jan 2021" oninput="updatePreview()">
+        </div>
+        <div class="input-group">
+          <label>Fim</label>
+          <input type="text" placeholder="Atual" oninput="updatePreview()">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Descrição</label>
+        <textarea rows="3" placeholder="Descreva suas responsabilidades e conquistas..." oninput="updatePreview()"></textarea>
+      </div>
+    </div>
+  `);
+}
+
+function addEducation() {
+  eduCount++;
+  const id = 'edu-' + eduCount;
+  const c = document.getElementById('education-container');
+  c.insertAdjacentHTML('beforeend', `
+    <div class="entry-block" id="${id}">
+      <button class="remove-btn" onclick="removeEntry('${id}')">🗑</button>
+      <div class="grid-2">
+        <div class="input-group">
+          <label>Curso / Grau</label>
+          <input type="text" placeholder="Ciência da Computação" oninput="updatePreview()">
+        </div>
+        <div class="input-group">
+          <label>Instituição</label>
+          <input type="text" placeholder="Universidade XYZ" oninput="updatePreview()">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="input-group">
+          <label>Início</label>
+          <input type="text" placeholder="2018">
+        </div>
+        <div class="input-group">
+          <label>Conclusão</label>
+          <input type="text" placeholder="2022">
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+function addLanguage() {
+  langCount++;
+  const id = 'lang-' + langCount;
+  const c = document.getElementById('languages-container');
+  c.insertAdjacentHTML('beforeend', `
+    <div class="entry-block" id="${id}">
+      <button class="remove-btn" onclick="removeEntry('${id}')">🗑</button>
+      <div class="grid-2">
+        <div class="input-group">
+          <label>Idioma</label>
+          <input type="text" placeholder="Inglês" oninput="updatePreview()">
+        </div>
+        <div class="input-group">
+          <label>Nível</label>
+          <select onchange="updatePreview()">
+            <option>Básico</option>
+            <option>Intermediário</option>
+            <option>Avançado</option>
+            <option>Fluente</option>
+            <option>Nativo</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+function addCourse() {
+  courseCount++;
+  const id = 'course-' + courseCount;
+  const c = document.getElementById('courses-container');
+  c.insertAdjacentHTML('beforeend', `
+    <div class="entry-block" id="${id}">
+      <button class="remove-btn" onclick="removeEntry('${id}')">🗑</button>
+      <div class="grid-2">
+        <div class="input-group">
+          <label>Curso / Certificação</label>
+          <input type="text" placeholder="AWS Solutions Architect" oninput="updatePreview()">
+        </div>
+        <div class="input-group">
+          <label>Instituição</label>
+          <input type="text" placeholder="Amazon Web Services">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Ano</label>
+        <input type="text" placeholder="2023">
+      </div>
+    </div>
+  `);
+}
+
+function removeEntry(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+  updatePreview();
+}
+
+// ===================== TAG INPUT =====================
+const tags = { skills: [], soft: [] };
+
+function handleTagInput(e, type) {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const input = document.getElementById(type === 'skills' ? 'skill-input' : 'soft-input');
+    const val = input.value.trim().replace(',', '');
+    if (val && !tags[type].includes(val)) {
+      tags[type].push(val);
+      renderTags(type);
+      updatePreview();
+    }
+    input.value = '';
+  }
+}
+
+function renderTags(type) {
+  const container = document.getElementById(type + '-tags');
+  const input = document.getElementById(type === 'skills' ? 'skill-input' : 'soft-input');
+  const existing = container.querySelectorAll('.tag');
+  existing.forEach(t => t.remove());
+  tags[type].forEach((tag, i) => {
+    const el = document.createElement('div');
+    el.className = 'tag';
+    el.innerHTML = `${tag} <span class="tag-remove" onclick="removeTag('${type}',${i})">×</span>`;
+    container.insertBefore(el, input);
+  });
+}
+
+function removeTag(type, idx) {
+  tags[type].splice(idx, 1);
+  renderTags(type);
+  updatePreview();
+}
+
+// ===================== COLLECT FORM DATA =====================
+function collectFormData() {
+  const fd = state.formData;
+  fd.name = document.getElementById('f-name').value;
+  fd.role = document.getElementById('f-role').value;
+  fd.phone = document.getElementById('f-phone').value;
+  fd.email = document.getElementById('f-email').value;
+  fd.location = document.getElementById('f-location').value;
+  fd.linkedin = document.getElementById('f-linkedin').value;
+  fd.summary = document.getElementById('f-summary').value;
+  fd.skills = [...tags.skills];
+  fd.softSkills = [...tags.soft];
+
+  fd.experiences = [];
+  document.querySelectorAll('#experiences-container .entry-block').forEach(block => {
+    const inputs = block.querySelectorAll('input, textarea');
+    if (inputs[0]?.value) {
+      fd.experiences.push({
+        role: inputs[0].value,
+        company: inputs[1].value,
+        start: inputs[2].value,
+        end: inputs[3].value,
+        description: inputs[4]?.value || ''
+      });
+    }
+  });
+
+  fd.education = [];
+  document.querySelectorAll('#education-container .entry-block').forEach(block => {
+    const inputs = block.querySelectorAll('input');
+    if (inputs[0]?.value) {
+      fd.education.push({
+        course: inputs[0].value,
+        institution: inputs[1].value,
+        start: inputs[2].value,
+        end: inputs[3].value
+      });
+    }
+  });
+
+  fd.languages = [];
+  document.querySelectorAll('#languages-container .entry-block').forEach(block => {
+    const input = block.querySelector('input');
+    const select = block.querySelector('select');
+    if (input?.value) {
+      fd.languages.push({ language: input.value, level: select?.value || 'Intermediário' });
+    }
+  });
+
+  fd.courses = [];
+  document.querySelectorAll('#courses-container .entry-block').forEach(block => {
+    const inputs = block.querySelectorAll('input');
+    if (inputs[0]?.value) {
+      fd.courses.push({ name: inputs[0].value, institution: inputs[1]?.value || '', year: inputs[2]?.value || '' });
+    }
+  });
+
+  return fd;
+}
+
+// ===================== AI PROCESSING =====================
+async function processWithAI() {
+  const fd = collectFormData();
+  const statusArea = document.getElementById('ai-status-area');
+  statusArea.innerHTML = `
+    <div class="ai-loader">
+      <div class="ai-spinner"></div>
+      <div style="font-weight:600;font-size:16px;">Processando com IA...</div>
+      <div class="ai-status">Analisando suas informações<span class="ai-dots"><span>.</span><span>.</span><span>.</span></span></div>
+    </div>
+  `;
+
+  const apiKey = getApiKey();
+
+  try {
+    if (apiKey && apiKey.startsWith('sk-')) {
+      // Real OpenAI call
+      await processWithOpenAI(fd, apiKey, statusArea);
+    } else {
+      // Local AI enhancement
+      await processLocally(fd, statusArea);
+    }
+
+    state.aiProcessed = true;
+    statusArea.innerHTML = `
+      <div style="background:rgba(34,197,94,.1);border:1px solid var(--success);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:32px;margin-bottom:8px;">✅</div>
+        <div style="font-weight:700;font-size:16px;color:var(--success);margin-bottom:4px;">IA concluiu o processamento!</div>
+        <div style="font-size:13px;color:var(--muted);">Seu currículo foi otimizado com sucesso</div>
+      </div>
+    `;
+    document.getElementById('btn-to-step9').style.display = '';
+    updatePreview();
+
+  } catch (err) {
+    statusArea.innerHTML = `
+      <div style="background:rgba(239,68,68,.1);border:1px solid var(--error);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-weight:700;color:var(--error);">Erro no processamento</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;">${err.message}</div>
+        <button class="btn btn-outline btn-sm" style="margin-top:12px;" onclick="processWithAI()">Tentar novamente</button>
+        <button class="btn btn-primary btn-sm" style="margin-top:12px;margin-left:8px;" onclick="skipAI()">Continuar sem IA</button>
+      </div>
+    `;
+  }
+}
+
+async function processWithOpenAI(fd, apiKey, statusArea) {
+  const prompt = `Você é um especialista em RH e redação de currículos profissionais. 
+Melhore e reescreva o seguinte conteúdo de currículo de forma profissional, impactante e correta gramaticalmente. 
+Retorne apenas um JSON com os campos: summary (resumo melhorado), experiences (array com description melhorada para cada experiência).
+
+Dados:
+Nome: ${fd.name}
+Cargo: ${fd.role}
+Resumo: ${fd.summary}
+Experiências: ${JSON.stringify(fd.experiences)}
+
+Responda SOMENTE com JSON válido, sem markdown.`;
+
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+    body: JSON.stringify({
+      model: 'gpt-4o-mini',
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.7,
+      max_tokens: 1500
+    })
+  });
+
+  if (!response.ok) throw new Error('Erro na API OpenAI: ' + response.status);
+  const data = await response.json();
+  const content = data.choices[0].message.content;
+  const parsed = JSON.parse(content);
+  
+  if (parsed.summary) state.formData.aiSummary = parsed.summary;
+  if (parsed.experiences && Array.isArray(parsed.experiences)) {
+    parsed.experiences.forEach((exp, i) => {
+      if (state.formData.experiences[i] && exp.description) {
+        state.formData.experiences[i].description = exp.description;
+      }
+    });
+  }
+}
+
+async function processLocally(fd, statusArea) {
+  // Simulate AI processing with smart local enhancements
+  await sleep(2000);
+  
+  const enhancements = {
+    'desenvolvedor': 'Profissional de desenvolvimento de software com sólida experiência técnica e foco em entrega de soluções escaláveis e de alta qualidade.',
+    'analista': 'Analista experiente com forte capacidade analítica e orientação a resultados, especializado em identificar oportunidades de melhoria e implementar soluções eficientes.',
+    'gerente': 'Gestor estratégico com liderança comprovada, habilidade para desenvolver equipes de alta performance e alcançar metas organizacionais desafiadoras.',
+    'designer': 'Profissional criativo com expertise em design centrado no usuário, criando experiências visuais impactantes e soluções inovadoras.',
+    'default': 'Profissional dedicado e orientado a resultados, com histórico comprovado de entregas de qualidade e comprometimento com a excelência.'
+  };
+
+  let enhancedSummary = fd.summary;
+  if (!enhancedSummary || enhancedSummary.length < 50) {
+    const roleKey = Object.keys(enhancements).find(k => fd.role.toLowerCase().includes(k)) || 'default';
+    enhancedSummary = enhancements[roleKey];
+    if (fd.role) enhancedSummary += ` Atualmente buscando oportunidades como ${fd.role}.`;
+  } else {
+    // Simple grammar improvements
+    enhancedSummary = enhancedSummary
+      .replace(/\bsou \b/gi, 'Sou ')
+      .replace(/\btenho \b/gi, 'Possuo ')
+      .replace(/\btrabalho\b/gi, 'atuo')
+      .replace(/\bfiz\b/gi, 'realizei')
+      .trim();
+    if (!enhancedSummary.endsWith('.')) enhancedSummary += '.';
+  }
+  
+  state.formData.aiSummary = enhancedSummary;
+
+  // Enhance experience descriptions
+  state.formData.experiences.forEach(exp => {
+    if (exp.description && exp.description.length > 10) {
+      exp.description = exp.description.charAt(0).toUpperCase() + exp.description.slice(1);
+      if (!exp.description.endsWith('.')) exp.description += '.';
+    } else if (!exp.description) {
+      exp.description = `Responsável por atividades estratégicas e operacionais como ${exp.role} na ${exp.company}, contribuindo para os resultados organizacionais.`;
+    }
+  });
+}
+
+function skipAI() {
+  state.formData.aiSummary = state.formData.summary;
+  state.aiProcessed = true;
+  document.getElementById('ai-status-area').innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);">Continuando sem processamento de IA</div>`;
+  document.getElementById('btn-to-step9').style.display = '';
+  updatePreview();
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ===================== TEMPLATE SELECTION =====================
+function selectTemplate(n) {
+  state.currentTemplate = n;
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('tpl-opt-' + i);
+    if (el) el.style.borderColor = i === n ? 'var(--blue)' : 'var(--border)';
+  }
+  updatePreview();
+}
+
+// ===================== PREVIEW RENDERING =====================
+function updatePreview() {
+  const fd = collectFormData();
+  const preview = document.getElementById('preview-doc');
+  if (!fd.name && !fd.role) {
+    preview.innerHTML = `<div style="padding:40px;text-align:center;color:#94a3b8;"><div style="font-size:40px;margin-bottom:12px;">📄</div><p>Preencha o formulário para ver a pré-visualização</p></div>`;
+    return;
+  }
+  const summary = state.formData.aiSummary || fd.summary;
+  const tpl = state.currentTemplate;
+  preview.className = 'preview-doc ' + (tpl === 1 ? 'tpl-dark' : tpl === 2 ? 'tpl-white' : 'tpl-navy');
+
+  const contact = [fd.phone, fd.email, fd.location, fd.linkedin].filter(Boolean).join(' · ');
+  
+  const expHtml = fd.experiences.map(e => `
+    <div class="exp-item">
+      <div class="exp-head">
+        <div>
+          <div class="exp-company">${e.company}</div>
+          <div class="exp-role">${e.role}</div>
+        </div>
+        <div class="exp-period">${e.start}${e.end ? ' – ' + e.end : ''}</div>
+      </div>
+      ${e.description ? `<div class="exp-desc">${e.description}</div>` : ''}
+    </div>
+  `).join('');
+
+  const eduHtml = fd.education.map(e => `
+    <div class="edu-item">
+      <div class="edu-course">${e.course}</div>
+      <div class="edu-inst">${e.institution}</div>
+      <div class="edu-period">${e.start}${e.end ? ' – ' + e.end : ''}</div>
+    </div>
+  `).join('');
+
+  const skillsHtml = [...fd.skills, ...fd.softSkills].map(s => `<span class="skill-tag">${s}</span>`).join('');
+  const langHtml = fd.languages.map(l => `<div style="font-size:12px;margin-bottom:4px;"><strong>${l.language}</strong> — ${l.level}</div>`).join('');
+  const courseHtml = fd.courses.map(c => `<div style="font-size:12px;margin-bottom:4px;">${c.name}${c.institution ? ' · ' + c.institution : ''}${c.year ? ' (' + c.year + ')' : ''}</div>`).join('');
+
+  if (tpl === 2) {
+    // Two-column layout
+    preview.innerHTML = `
+      <div class="resume-header">
+        <div class="resume-name">${fd.name || 'Seu Nome'}</div>
+        <div class="resume-title">${fd.role || 'Cargo Desejado'}</div>
+        <div class="resume-contact">${contact}</div>
+      </div>
+      <div class="resume-body">
+        <div class="sidebar-col">
+          ${skillsHtml ? `<div class="section-title">Habilidades</div>${[...fd.skills,...fd.softSkills].map(s=>`<span class="skill-tag">${s}</span>`).join('')}` : ''}
+          ${langHtml ? `<div class="section-title">Idiomas</div>${langHtml}` : ''}
+          ${courseHtml ? `<div class="section-title">Cursos</div>${courseHtml}` : ''}
+        </div>
+        <div class="main-col">
+          ${summary ? `<div class="section-title">Sobre Mim</div><div class="resume-summary">${summary}</div>` : ''}
+          ${expHtml ? `<div class="section-title">Experiência</div>${expHtml}` : ''}
+          ${eduHtml ? `<div class="section-title">Formação</div>${eduHtml}` : ''}
+        </div>
+      </div>
+    `;
+  } else {
+    preview.innerHTML = `
+      <div class="resume-header">
+        <div class="resume-name">${fd.name || 'Seu Nome'}</div>
+        <div class="resume-title">${fd.role || 'Cargo Desejado'}</div>
+        <div class="resume-contact">${contact}</div>
+      </div>
+      <div class="resume-body">
+        ${summary ? `<div class="section-title">Resumo Profissional</div><div class="resume-summary">${summary}</div>` : ''}
+        ${expHtml ? `<div class="section-title">Experiência Profissional</div>${expHtml}` : ''}
+        ${eduHtml ? `<div class="section-title">Formação Acadêmica</div>${eduHtml}` : ''}
+        ${skillsHtml ? `<div class="section-title">Habilidades</div><div class="skills-list">${skillsHtml}</div>` : ''}
+        ${langHtml ? `<div class="section-title">Idiomas</div>${langHtml}` : ''}
+        ${courseHtml ? `<div class="section-title">Cursos & Certificações</div>${courseHtml}` : ''}
+      </div>
+    `;
+  }
+}
+
+// ===================== SAVE & DOWNLOAD =====================
+function saveResume() {
+  const user = getCurrentUser();
+  if (!user) { showToast('error', 'Faça login para salvar'); return; }
+  const fd = collectFormData();
+  const resumes = getResumes();
+  const newResume = {
+    id: Date.now(),
+    userId: user.id,
+    title: fd.role || 'Meu Currículo',
+    template: state.currentTemplate,
+    data: fd,
+    aiSummary: state.formData.aiSummary,
+    createdAt: new Date().toISOString(),
+    downloaded: false
+  };
+  resumes.push(newResume);
+  saveResumes(resumes);
+  showToast('success', '✅ Currículo salvo no seu dashboard!');
+}
+
+function initiateDownload() {
+  const fd = collectFormData();
+  if (!fd.name) { showToast('error', 'Preencha pelo menos o nome'); return; }
+  showPage('payment');
+}
+
+function processMercadoPago() {
+  const mpKey = localStorage.getItem('cia_mp_key') || '';
+  if (mpKey) {
+    // Real Mercado Pago integration would use the SDK
+    showToast('info', 'Redirecionando para Mercado Pago...');
+    setTimeout(() => simulatePayment(), 2000);
+  } else {
+    showToast('info', 'Configure sua chave MP nas configurações para produção');
+    setTimeout(() => simulatePayment(), 1500);
+  }
+}
+
+function payWithPix() { document.getElementById('modal-pix').classList.remove('hidden'); }
+function payWithCard() { document.getElementById('modal-card').classList.remove('hidden'); }
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+function simulatePayment() {
+  closeModal('modal-pix');
+  closeModal('modal-card');
+  showToast('success', '✅ Pagamento aprovado!');
+  // Mark as downloaded
+  const user = getCurrentUser();
+  if (user) {
+    const resumes = getResumes();
+    const last = resumes.filter(r => r.userId === user.id).slice(-1)[0];
+    if (last) { last.downloaded = true; saveResumes(resumes); }
+  }
+  showPage('success');
+}
+
+function downloadPDF() {
+  const preview = document.getElementById('preview-doc');
+  if (!preview || !preview.innerHTML.trim().includes('resume-header')) {
+    showToast('error', 'Pré-visualização não encontrada. Retorne ao editor.');
+    return;
+  }
+
+  const fd = state.formData;
+  const name = fd.name || 'curriculo';
+
+  const opt = {
+    margin: [0,0,0,0],
+    filename: `curriculo-${name.replace(/\s+/,'-').toLowerCase()}.pdf`,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, allowTaint: true },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+
+  showToast('info', '⏳ Gerando PDF...');
+  const clone = preview.cloneNode(true);
+  clone.style.width = '210mm';
+  clone.style.minHeight = '297mm';
+  clone.style.position = 'fixed';
+  clone.style.left = '-9999px';
+  clone.style.top = '0';
+  document.body.appendChild(clone);
+
+  html2pdf().set(opt).from(clone).save().then(() => {
+    document.body.removeChild(clone);
+    showToast('success', '✅ PDF baixado com sucesso!');
+    // Save to dashboard
+    const user = getCurrentUser();
+    if (user) saveResume();
+  }).catch(err => {
+    document.body.removeChild(clone);
+    showToast('error', 'Erro ao gerar PDF: ' + err.message);
+  });
+}
+
+function downloadResumeById(id) {
+  const resumes = getResumes();
+  const resume = resumes.find(r => r.id === id);
+  if (!resume) return;
+  // Load data into builder and download
+  Object.assign(state.formData, resume.data);
+  state.formData.aiSummary = resume.aiSummary || resume.data?.aiSummary || '';
+  state.currentTemplate = resume.template;
+  updatePreview();
+  setTimeout(() => { showPage('payment'); }, 300);
+}
+
+function editResume(id) {
+  const resumes = getResumes();
+  const resume = resumes.find(r => r.id === id);
+  if (!resume) return;
+  // Load into builder
+  const fd = resume.data;
+  showPage('builder');
+  goToStep(1);
+  setTimeout(() => {
+    if (fd.name) document.getElementById('f-name').value = fd.name;
+    if (fd.role) document.getElementById('f-role').value = fd.role;
+    if (fd.phone) document.getElementById('f-phone').value = fd.phone;
+    if (fd.email) document.getElementById('f-email').value = fd.email;
+    if (fd.location) document.getElementById('f-location').value = fd.location;
+    if (fd.linkedin) document.getElementById('f-linkedin').value = fd.linkedin;
+    if (fd.summary) document.getElementById('f-summary').value = fd.summary;
+    state.formData.aiSummary = resume.aiSummary || fd.aiSummary || '';
+    state.currentTemplate = resume.template;
+    updatePreview();
+    showToast('info', 'Currículo carregado para edição');
+  }, 200);
+}
+
+// ===================== TOAST NOTIFICATIONS =====================
+function showToast(type, message) {
+  const container = document.getElementById('toast-container');
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>${icons[type]||'•'}</span><span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity='0'; toast.style.transform='translateX(20px)'; toast.style.transition='.3s'; setTimeout(()=>toast.remove(),300); }, 3500);
+}
+
+// ===================== SCROLL =====================
+function scrollToFeatures() {
+  document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  const user = getCurrentUser();
+  updateNav();
+  if (user) {
+    loadDashboard();
+  }
+  renderStepDots();
+  initBuilderEntries();
+});
+
+// ===================== ADMIN AUTH =====================
+const ADMIN_PASS_KEY = 'cia_admin_pass';
+function getAdminPass(){ return localStorage.getItem(ADMIN_PASS_KEY) || 'admin123'; }
+
+function openAdminPanel(){
+  showPage('admin-login');
+}
+
+function checkAdminPass(){
+  const val = document.getElementById('admin-pass-input').value;
+  const err = document.getElementById('admin-pass-error');
+  if(val === getAdminPass()){
+    err.style.display = 'none';
+    localStorage.setItem('cia_admin_session','1');
+    showPage('admin');
+    loadAdminData();
+  } else {
+    err.style.display = 'block';
+    document.getElementById('admin-pass-input').value = '';
+  }
+}
+
+function adminLogout(){
+  localStorage.removeItem('cia_admin_session');
+  showPage('landing');
+  showToast('info','Saiu do painel admin');
+}
+
+function changeAdminPass(){
+  const np = document.getElementById('new-admin-pass').value;
+  const cp = document.getElementById('confirm-admin-pass').value;
+  if(!np){ showToast('error','Digite a nova senha'); return; }
+  if(np !== cp){ showToast('error','Senhas não coincidem'); return; }
+  if(np.length < 6){ showToast('error','Senha muito curta'); return; }
+  localStorage.setItem(ADMIN_PASS_KEY, np);
+  showToast('success','Senha alterada com sucesso!');
+  document.getElementById('new-admin-pass').value='';
+  document.getElementById('confirm-admin-pass').value='';
+}
+
+function saveAdminPrice(){
+  const p = parseFloat(document.getElementById('admin-price').value);
+  if(isNaN(p)||p<0){ showToast('error','Preço inválido'); return; }
+  localStorage.setItem('cia_price', p.toFixed(2));
+  showToast('success','Preço atualizado: R$ ' + p.toFixed(2));
+}
+
+// ===================== TRANSACTIONS STORAGE =====================
+function getTransactions(){ return JSON.parse(localStorage.getItem('cia_transactions')||'[]'); }
+function saveTransactions(t){ localStorage.setItem('cia_transactions', JSON.stringify(t)); }
+
+function recordTransaction(userId, userName, amount, method, status){
+  const txs = getTransactions();
+  txs.push({
+    id: 'TXN' + Date.now(),
+    userId, userName, amount, method, status,
+    date: new Date().toISOString(),
+    resumeTitle: state.formData.role || 'Currículo'
+  });
+  saveTransactions(txs);
+}
+
+// ===================== ADMIN DATA LOADING =====================
+function loadAdminData(){
+  document.getElementById('admin-last-update').textContent = new Date().toLocaleTimeString('pt-BR');
+  const users = getUsers();
+  const resumes = getResumes();
+  const txs = getTransactions();
+
+  const approved = txs.filter(t=>t.status==='approved');
+  const totalRevenue = approved.reduce((s,t)=>s+parseFloat(t.amount||0),0);
+  const now = new Date();
+  const thisMonth = approved.filter(t=>{ const d=new Date(t.date); return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); });
+  const monthRevenue = thisMonth.reduce((s,t)=>s+parseFloat(t.amount||0),0);
+
+  // KPIs
+  setText('kpi-revenue','R$ '+totalRevenue.toFixed(2).replace('.',','));
+  setText('kpi-revenue-delta','▲ R$ '+monthRevenue.toFixed(2).replace('.',',') + ' este mês');
+  setText('kpi-pdfs', approved.length.toString());
+  setText('kpi-pdfs-delta','▲ '+thisMonth.length + ' este mês');
+  setText('kpi-users', users.length.toString());
+  setText('kpi-users-delta','▲ '+users.length+' cadastrados');
+  setText('kpi-resumes', resumes.length.toString());
+  setText('kpi-resumes-delta','▲ '+resumes.length+' total');
+
+  // Revenue page
+  setText('rev-total','R$ '+totalRevenue.toFixed(2).replace('.',','));
+  setText('rev-month','R$ '+monthRevenue.toFixed(2).replace('.',','));
+  const el = document.getElementById('rev-month-delta');
+  if(el){ el.className='kpi-delta '+(monthRevenue>0?'up':''); el.textContent=(monthRevenue>0?'▲ ':'')+ thisMonth.length+' vendas no mês'; }
+
+  renderRevenueChart();
+  renderTemplateDonut(resumes);
+  renderRecentTransactions(txs);
+  renderUsersTable(users, resumes, txs);
+  renderTransactions();
+  renderAllResumes(resumes, users);
+  renderRevenueHistory(txs);
+  renderFullRevenueChart(txs);
+}
+
+function setText(id, val){ const el=document.getElementById(id); if(el) el.textContent=val; }
+
+// ===================== CHARTS =====================
+let revenueChartInstance=null, templateChartInstance=null, revFullChartInstance=null;
+
+function buildMonthlyData(txs){
+  const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const now=new Date(); const year=now.getFullYear();
+  const data=new Array(12).fill(0);
+  txs.filter(t=>t.status==='approved').forEach(t=>{
+    const d=new Date(t.date);
+    if(d.getFullYear()===year) data[d.getMonth()]+=parseFloat(t.amount||0);
+  });
+  // Add demo data if empty
+  if(data.every(v=>v===0)){
+    [0,15.8,23.7,47.4,63.2,94.8,110.6,142.2,118.9,165.5,189.3,213.0].forEach((v,i)=>data[i]=v);
+  }
+  return {labels:months.slice(0,now.getMonth()+1), data:data.slice(0,now.getMonth()+1)};
+}
+
+function buildWeeklyData(){
+  return {
+    labels:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],
+    data:[15.8,31.6,23.7,47.4,39.5,63.2,55.3]
+  };
+}
+
+function renderRevenueChart(mode='monthly'){
+  const canvas=document.getElementById('chart-revenue');
+  if(!canvas) return;
+  const {labels,data}=mode==='weekly'?buildWeeklyData():buildMonthlyData(getTransactions());
+  if(revenueChartInstance) revenueChartInstance.destroy();
+  const ctx=canvas.getContext('2d');
+  const grad=ctx.createLinearGradient(0,0,0,260);
+  grad.addColorStop(0,'rgba(59,130,246,0.35)'); grad.addColorStop(1,'rgba(59,130,246,0)');
+  revenueChartInstance=drawLineChart(ctx,labels,data,grad);
+}
+
+function renderFullRevenueChart(txs){
+  const canvas=document.getElementById('chart-revenue-full');
+  if(!canvas) return;
+  const {labels,data}=buildMonthlyData(txs);
+  if(revFullChartInstance) revFullChartInstance.destroy();
+  const ctx=canvas.getContext('2d');
+  const grad=ctx.createLinearGradient(0,0,0,320);
+  grad.addColorStop(0,'rgba(34,197,94,0.3)'); grad.addColorStop(1,'rgba(34,197,94,0)');
+  revFullChartInstance=drawLineChart(ctx,labels,data,grad,'#22c55e');
+}
+
+function drawLineChart(ctx,labels,data,fillGrad,lineColor='#3b82f6'){
+  const W=ctx.canvas.width=ctx.canvas.offsetWidth||600;
+  const H=ctx.canvas.height=ctx.canvas.offsetHeight||260;
+  const pad={t:20,r:20,b:36,l:52};
+  const maxV=Math.max(...data,1);
+  ctx.clearRect(0,0,W,H);
+
+  const xStep=(W-pad.l-pad.r)/(labels.length-1||1);
+  const yScale=(H-pad.t-pad.b)/maxV;
+  const pts=data.map((v,i)=>({x:pad.l+i*xStep,y:H-pad.b-v*yScale}));
+
+  // grid lines
+  ctx.strokeStyle='rgba(42,42,58,0.8)'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=H-pad.b-(i/4)*maxV*yScale;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
+    ctx.fillStyle='#475569'; ctx.font='11px Segoe UI';
+    ctx.fillText('R$'+(i/4*maxV).toFixed(0),4,y+4);
+  }
+
+  // fill
+  ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+  pts.forEach((p,i)=>{ if(i>0){ const pp=pts[i-1]; const cx=(pp.x+p.x)/2; ctx.bezierCurveTo(cx,pp.y,cx,p.y,p.x,p.y); }});
+  ctx.lineTo(pts[pts.length-1].x,H-pad.b); ctx.lineTo(pts[0].x,H-pad.b); ctx.closePath();
+  ctx.fillStyle=fillGrad; ctx.fill();
+
+  // line
+  ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+  pts.forEach((p,i)=>{ if(i>0){ const pp=pts[i-1]; const cx=(pp.x+p.x)/2; ctx.bezierCurveTo(cx,pp.y,cx,p.y,p.x,p.y); }});
+  ctx.strokeStyle=lineColor; ctx.lineWidth=2.5; ctx.stroke();
+
+  // dots + labels
+  pts.forEach((p,i)=>{
+    ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2);
+    ctx.fillStyle=lineColor; ctx.fill();
+    ctx.fillStyle='#94a3b8'; ctx.font='11px Segoe UI'; ctx.textAlign='center';
+    ctx.fillText(labels[i],p.x,H-pad.b+16);
+    if(data[i]>0){
+      ctx.fillStyle='#f8fafc'; ctx.font='bold 11px Segoe UI';
+      ctx.fillText('R$'+data[i].toFixed(0),p.x,p.y-10);
+    }
+  });
+  ctx.textAlign='left';
+  return {destroy:()=>{}};
+}
+
+function renderTemplateDonut(resumes){
+  const canvas=document.getElementById('chart-templates');
+  if(!canvas) return;
+  const counts=[0,0,0];
+  resumes.forEach(r=>{ if(r.template>=1&&r.template<=3) counts[r.template-1]++; });
+  if(counts.every(v=>v===0)){ counts[0]=8;counts[1]=5;counts[2]=3; }
+  const total=counts.reduce((a,b)=>a+b,0);
+  const colors=['#3b82f6','#a855f7','#1e3a5f'];
+  const labels=['Dark Pro','Clean White','Navy Blue'];
+  const W=canvas.width=canvas.offsetWidth||200;
+  const H=canvas.height=canvas.offsetHeight||220;
+  const cx=W/2,cy=H/2,R=Math.min(cx,cy)-20,r=R*0.55;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  let angle=-Math.PI/2;
+  counts.forEach((c,i)=>{
+    const slice=(c/total)*Math.PI*2;
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,R,angle,angle+slice);
+    ctx.closePath(); ctx.fillStyle=colors[i]; ctx.fill();
+    angle+=slice;
+  });
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.fillStyle='#16161f'; ctx.fill();
+  ctx.fillStyle='#f8fafc'; ctx.font='bold 16px Segoe UI'; ctx.textAlign='center';
+  ctx.fillText(total,cx,cy+4); ctx.font='10px Segoe UI'; ctx.fillStyle='#94a3b8';
+  ctx.fillText('total',cx,cy+18); ctx.textAlign='left';
+  const legend=document.getElementById('donut-legend');
+  if(legend) legend.innerHTML=labels.map((l,i)=>`
+    <div class="dl-item"><div class="dl-dot" style="background:${colors[i]}"></div>
+    <span>${l}</span><strong style="margin-left:auto;padding-left:12px;">${counts[i]}</strong>
+    </div>`).join('');
+  if(templateChartInstance) templateChartInstance.destroy();
+  templateChartInstance={destroy:()=>{}};
+}
+
+function switchChart(mode, el){
+  document.querySelectorAll('.chart-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderRevenueChart(mode);
+}
+
+// ===================== TABLE RENDERERS =====================
+function txRow(tx){
+  const statusMap={approved:'s-approved',pending:'s-pending',refunded:'s-refunded'};
+  const statusLbl={approved:'✅ Aprovado',pending:'⏳ Pendente',refunded:'↩️ Reembolsado'};
+  return `<tr>
+    <td><code style="font-size:11px;color:var(--muted);">${tx.id}</code></td>
+    <td><div style="display:flex;align-items:center;gap:8px;"><div class="user-av">${(tx.userName||'?')[0].toUpperCase()}</div><span>${tx.userName||'—'}</span></div></td>
+    <td>${tx.resumeTitle||'—'}</td>
+    <td><strong>R$ ${parseFloat(tx.amount||0).toFixed(2).replace('.',',')}</strong></td>
+    <td>${tx.method||'—'}</td>
+    <td><span class="status-pill ${statusMap[tx.status]||'s-pending'}">${statusLbl[tx.status]||tx.status}</span></td>
+    <td style="color:var(--muted);">${new Date(tx.date).toLocaleDateString('pt-BR')} ${new Date(tx.date).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</td>
+  </tr>`;
+}
+
+function renderRecentTransactions(txs){
+  const tbl=document.getElementById('tbl-recent-tx');
+  if(!tbl) return;
+  const recent=[...txs].reverse().slice(0,6);
+  tbl.innerHTML=`<thead><tr><th>ID</th><th>Usuário</th><th>Currículo</th><th>Valor</th><th>Método</th><th>Status</th><th>Data</th></tr></thead>
+  <tbody>${recent.length?recent.map(txRow).join(''):'<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted);">Nenhuma transação ainda</td></tr>'}</tbody>`;
+}
+
+function renderTransactions(){
+  const tbl=document.getElementById('tbl-transactions');
+  if(!tbl) return;
+  const filter=document.getElementById('tx-filter-status')?.value||'all';
+  let txs=[...getTransactions()].reverse();
+  if(filter!=='all') txs=txs.filter(t=>t.status===filter);
+  tbl.innerHTML=`<thead><tr><th>ID</th><th>Usuário</th><th>Currículo</th><th>Valor</th><th>Método</th><th>Status</th><th>Data</th></tr></thead>
+  <tbody>${txs.length?txs.map(txRow).join(''):'<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted);">Nenhuma transação encontrada</td></tr>'}</tbody>`;
+}
+
+let _allUsers=[];
+function renderUsersTable(users, resumes, txs){
+  _allUsers=users;
+  const tbl=document.getElementById('tbl-users');
+  const cnt=document.getElementById('users-count');
+  if(cnt) cnt.textContent=users.length+' usuários';
+  if(!tbl) return;
+  tbl.innerHTML=`<thead><tr><th>Usuário</th><th>Email</th><th>Currículos</th><th>Gasto Total</th><th>Cadastro</th><th>Ações</th></tr></thead>
+  <tbody>${users.length?users.map(u=>{
+    const uResumes=resumes.filter(r=>r.userId===u.id).length;
+    const uSpent=txs.filter(t=>t.userId===u.id&&t.status==='approved').reduce((s,t)=>s+parseFloat(t.amount||0),0);
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:10px;"><div class="user-av">${u.name[0].toUpperCase()}</div><strong>${u.name}</strong></div></td>
+      <td style="color:var(--muted);">${u.email}</td>
+      <td><span style="background:var(--bg3);padding:2px 8px;border-radius:6px;font-size:12px;">${uResumes}</span></td>
+      <td><strong style="color:${uSpent>0?'#4ade80':'var(--muted)'};">R$ ${uSpent.toFixed(2).replace('.',',')}</strong></td>
+      <td style="color:var(--muted);">${new Date(u.createdAt||Date.now()).toLocaleDateString('pt-BR')}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="deleteUser(${u.id})" style="color:var(--error);">🗑️</button></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted);">Nenhum usuário cadastrado</td></tr>'}</tbody>`;
+}
+
+function filterUsers(q){
+  const rows=document.querySelectorAll('#tbl-users tbody tr');
+  rows.forEach(r=>{ r.style.display=r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none'; });
+}
+
+let _allResumes=[];
+function renderAllResumes(resumes, users){
+  _allResumes=resumes;
+  const tbl=document.getElementById('tbl-all-resumes');
+  if(!tbl) return;
+  const tplNames={1:'Dark Pro',2:'Clean White',3:'Navy Blue'};
+  tbl.innerHTML=`<thead><tr><th>Título</th><th>Usuário</th><th>Template</th><th>PDF Baixado</th><th>Criado em</th><th>Ações</th></tr></thead>
+  <tbody>${resumes.length?[...resumes].reverse().map(r=>{
+    const user=users.find(u=>u.id===r.userId);
+    return `<tr>
+      <td><strong>${r.title||r.data?.role||'Currículo'}</strong></td>
+      <td style="color:var(--muted);">${user?user.name:'Demo'}</td>
+      <td><span style="background:var(--bg3);padding:2px 8px;border-radius:6px;font-size:12px;">${tplNames[r.template]||'—'}</span></td>
+      <td><span class="status-pill ${r.downloaded?'s-approved':'s-free'}">${r.downloaded?'✅ Sim':'— Não'}</span></td>
+      <td style="color:var(--muted);">${new Date(r.createdAt).toLocaleDateString('pt-BR')}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="deleteResume(${r.id})" style="color:var(--error);">🗑️</button></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted);">Nenhum currículo criado</td></tr>'}</tbody>`;
+}
+
+function filterResumes(q){
+  const rows=document.querySelectorAll('#tbl-all-resumes tbody tr');
+  rows.forEach(r=>{ r.style.display=r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none'; });
+}
+
+function renderRevenueHistory(txs){
+  const tbl=document.getElementById('tbl-revenue-history');
+  if(!tbl) return;
+  const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const map={};
+  txs.filter(t=>t.status==='approved').forEach(t=>{
+    const d=new Date(t.date);
+    const key=months[d.getMonth()]+'/'+d.getFullYear();
+    if(!map[key]) map[key]={label:key,count:0,total:0};
+    map[key].count++; map[key].total+=parseFloat(t.amount||0);
+  });
+  const rows=Object.values(map).reverse();
+  if(!rows.length){ rows.push({label:'Nenhuma venda ainda',count:0,total:0}); }
+  tbl.innerHTML=`<thead><tr><th>Mês/Ano</th><th>Vendas</th><th>Receita</th><th>Ticket Médio</th></tr></thead>
+  <tbody>${rows.map(r=>`<tr>
+    <td><strong>${r.label}</strong></td>
+    <td>${r.count}</td>
+    <td><strong style="color:#4ade80;">R$ ${r.total.toFixed(2).replace('.',',')}</strong></td>
+    <td style="color:var(--muted);">R$ ${r.count?( r.total/r.count).toFixed(2).replace('.',','):'—'}</td>
+  </tr>`).join('')}</tbody>`;
+}
+
+// ===================== ADMIN TAB NAV =====================
+function adminTab(tab){
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.admin-sidebar-link').forEach(l=>l.classList.remove('active'));
+  const sec=document.getElementById('asec-'+tab);
+  const link=document.getElementById('alink-'+tab);
+  if(sec) sec.classList.add('active');
+  if(link) link.classList.add('active');
+  if(tab==='revenue'||tab==='overview'){ setTimeout(()=>{ renderRevenueChart(); renderTemplateDonut(getResumes()); renderFullRevenueChart(getTransactions()); },100); }
+}
+
+// ===================== ADMIN ACTIONS =====================
+function deleteUser(id){
+  if(!confirm('Excluir este usuário?')) return;
+  const users=getUsers().filter(u=>u.id!==id);
+  saveUsers(users);
+  loadAdminData();
+  showToast('success','Usuário removido');
+}
+
+function deleteResume(id){
+  if(!confirm('Excluir este currículo?')) return;
+  const resumes=getResumes().filter(r=>r.id!==id);
+  saveResumes(resumes);
+  loadAdminData();
+  showToast('success','Currículo removido');
+}
+
+function exportCSV(){
+  const txs=getTransactions();
+  const rows=[['ID','Usuário','Currículo','Valor','Método','Status','Data']];
+  txs.forEach(t=>rows.push([t.id,t.userName||'',t.resumeTitle||'',t.amount||'0',t.method||'',t.status||'',new Date(t.date).toLocaleDateString('pt-BR')]));
+  const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='transacoes-curriculo-ia-pro.csv'; a.click();
+  showToast('success','CSV exportado!');
+}
+
+function generateDemoData(){
+  const names=['Ana Lima','Bruno Costa','Carla Souza','Diego Ferreira','Elena Santos','Felipe Oliveira','Gabriela Mendes','Henrique Castro'];
+  const roles=['Desenvolvedor Frontend','Analista de Marketing','Designer UX','Gerente de Projetos','Data Scientist','DevOps Engineer','Product Manager','UX Writer'];
+  const methods=['Mercado Pago','PIX','Cartão'];
+  const statuses=['approved','approved','approved','approved','pending','refunded'];
+  // Add users
+  const users=getUsers();
+  names.forEach((name,i)=>{
+    if(!users.find(u=>u.email===name.toLowerCase().replace(' ','')+`${i}@demo.com`)){
+      users.push({id:Date.now()+i,name,email:name.toLowerCase().replace(' ','')+`${i}@demo.com`,password:btoa('demo123'),createdAt:new Date(Date.now()-i*86400000*7).toISOString()});
+    }
+  });
+  saveUsers(users);
+  // Add resumes
+  const resumes=getResumes();
+  users.slice(0,8).forEach((u,i)=>{
+    if(!resumes.find(r=>r.userId===u.id)){
+      resumes.push({id:Date.now()+1000+i,userId:u.id,title:roles[i%roles.length],template:(i%3)+1,createdAt:new Date(Date.now()-i*86400000*3).toISOString(),downloaded:i%2===0,data:{name:u.name,role:roles[i%roles.length],email:u.email,location:'São Paulo, SP'}});
+    }
+  });
+  saveResumes(resumes);
+  // Add transactions
+  const txs=getTransactions();
+  users.slice(0,8).forEach((u,i)=>{
+    const st=statuses[i%statuses.length];
+    txs.push({id:'TXN'+Date.now()+i,userId:u.id,userName:u.name,amount:'7.90',method:methods[i%methods.length],status:st,date:new Date(Date.now()-i*86400000*Math.floor(1+Math.random()*10)).toISOString(),resumeTitle:roles[i%roles.length]});
+  });
+  saveTransactions(txs);
+  loadAdminData();
+  showToast('success','Dados de demonstração gerados!');
+}
+
+function clearAllData(){
+  if(!confirm('⚠️ Isso apagará TODOS os dados (usuários, currículos, transações). Continuar?')) return;
+  localStorage.removeItem('cia_users'); localStorage.removeItem('cia_resumes'); localStorage.removeItem('cia_transactions');
+  loadAdminData();
+  showToast('info','Todos os dados foram limpos');
+}
+
+// Inject admin link into nav on init (after DOM ready)
+function injectAdminNavLink(){
+  // Called via nav update — add admin link for convenience in dev mode
+}
+
+// ===================== PATCHED INIT =====================
+// Override updateNav to include Admin link
+
+function updateNav() {
+  const user = getCurrentUser();
+  const nav = document.getElementById('nav-actions');
+  if (user) {
+    nav.innerHTML = `
+      <span style="font-size:13px;color:var(--muted);">Olá, ${user.name.split(' ')[0]}</span>
+      <button class="btn btn-outline btn-sm" onclick="showPage('dashboard')">Dashboard</button>
+      <button class="btn btn-primary btn-sm" onclick="startBuilder()">+ Novo Currículo</button>
+    `;
+  } else {
+    nav.innerHTML = `
+      <button class="btn btn-ghost btn-sm" onclick="openAdminPanel()" style="font-size:11px;opacity:.5;" title="Admin">🛡️</button>
+      <button class="btn btn-outline btn-sm" onclick="showPage('auth')">Entrar</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('auth')">Começar Grátis</button>
+    `;
+  }
+}
+
+// Override simulatePayment to also record transaction
+
+function simulatePayment() {
+  closeModal('modal-pix');
+  closeModal('modal-card');
+  showToast('success', '✅ Pagamento aprovado!');
+  const user = getCurrentUser();
+  const method = 'Simulado';
+  if (user) {
+    recordTransaction(user.id, user.name, '7.90', method, 'approved');
+    const resumes = getResumes();
+    const last = resumes.filter(r => r.userId === user.id).slice(-1)[0];
+    if (last) { last.downloaded = true; saveResumes(resumes); }
+  }
+  showPage('success');
+}
+</script>
+</body>
+</html>
